@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOWALKER — Walk Again. Live Again.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fdfbf7;--bg2:#f8f5ef;--bg3:#f1ece4;--bg-card:#fff;
+  --text:#1a1715;--text-2:#3d3830;--text-3:#6b635a;--text-4:#9c948a;--text-5:#bfb8ae;
+  --teal:#0d9488;--teal-light:#14b8a6;--teal-bg:rgba(13,148,136,.06);--teal-border:rgba(13,148,136,.15);
+  --orange:#e8590c;--purple:#7c3aed;--blue:#2563eb;
+  --warm:#c07940;--warm-light:#d4915a;
+  --radius:20px;--radius-sm:14px;--radius-xs:8px;
+  --shadow-sm:0 1px 3px rgba(26,23,21,.06),0 1px 2px rgba(26,23,21,.04);
+  --shadow:0 4px 16px rgba(26,23,21,.06),0 2px 6px rgba(26,23,21,.04);
+  --shadow-lg:0 20px 60px rgba(26,23,21,.08),0 8px 24px rgba(26,23,21,.05);
+  --shadow-xl:0 32px 80px rgba(26,23,21,.1),0 12px 32px rgba(26,23,21,.06);
+  --ease:cubic-bezier(.16,1,.3,1);--ease-out:cubic-bezier(0,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--text)}
+h1{font-size:clamp(2.8rem,6.5vw,5rem)}
+h2{font-size:clamp(2.2rem,4.5vw,3.5rem)}
+h3{font-size:clamp(1.2rem,2vw,1.5rem);letter-spacing:-.02em}
+p{color:var(--text-3);font-size:1rem;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Playfair Display',serif;font-style:italic;font-weight:400}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:8px 18px;border-radius:100px;border:1px solid var(--teal-border);color:var(--teal);background:var(--teal-bg)}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;border-radius:100px;font:600 .9rem/1 'Inter',sans-serif;cursor:pointer;transition:all .4s var(--ease);border:none;position:relative}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-light);transform:translateY(-2px);box-shadow:0 16px 48px rgba(13,148,136,.2)}
+.btn-primary svg{transition:transform .3s ease}
+.btn-primary:hover svg{transform:translateX(4px)}
+.btn-soft{background:var(--bg3);color:var(--text-2);border:1px solid rgba(0,0,0,.06)}
+.btn-soft:hover{background:#e8e2d8;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* ANIMATIONS */
+@keyframes fade-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.r{opacity:0;transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.r.v{opacity:1;transform:none}
+.r-up{transform:translateY(28px)}.r-left{transform:translateX(-28px)}.r-right{transform:translateX(28px)}.r-scale{transform:scale(.97)}
+
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 clamp(20px,4vw,48px);height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,251,247,.8);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border-bottom:1px solid rgba(0,0,0,.04);transition:all .4s var(--ease)}
+nav.scrolled{background:rgba(253,251,247,.95);box-shadow:var(--shadow-sm)}
+nav.nav-dark{background:rgba(20,18,15,.85);border-color:rgba(255,255,255,.06)}
+nav.nav-dark .logo{color:#fff}
+nav.nav-dark .nav-links a{color:rgba(255,255,255,.5)}
+nav.nav-dark .nav-links a:hover{color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:var(--text);transition:color .4s}
+.logo-mark{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:32px;height:32px}
+.logo span{color:var(--teal)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--text-4);font-size:.82rem;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{padding:10px 26px;background:var(--teal);color:#fff;border:none;border-radius:100px;font:600 .82rem/1 'Inter',sans-serif;cursor:pointer;transition:all .3s}
+.nav-cta:hover{background:var(--teal-light);transform:translateY(-1px);box-shadow:0 8px 24px rgba(13,148,136,.2)}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.hero .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-content{animation:fade-up .8s var(--ease) both}
+.hero-eyebrow{font-size:.85rem;color:var(--teal);font-weight:600;letter-spacing:.02em;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:'';width:28px;height:2px;background:var(--teal);border-radius:1px}
+.hero h1{margin-bottom:20px}
+.hero h1 .serif{color:var(--teal);display:block}
+.hero-desc{font-size:1.15rem;color:var(--text-3);max-width:480px;margin-bottom:36px;line-height:1.85}
+.hero-actions{display:flex;gap:14px;margin-bottom:52px;flex-wrap:wrap}
+.hero-trust{display:flex;gap:28px}
+.hero-trust-item{display:flex;flex-direction:column}
+.hero-trust-item .ht-val{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text);line-height:1}
+.hero-trust-item .ht-val span{color:var(--teal);font-size:.85rem}
+.hero-trust-item .ht-lbl{font-size:.65rem;color:var(--text-4);text-transform:uppercase;letter-spacing:.12em;margin-top:4px}
+.hero-visual{position:relative;animation:fade-up 1s var(--ease) .15s both}
+.hero-img-wrap{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4;background:var(--bg3);box-shadow:var(--shadow-xl)}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover}
+.hero-img-wrap::after{content:'';position:absolute;inset:0;border-radius:28px;border:1px solid rgba(0,0,0,.06);pointer-events:none}
+
+/* Social proof strip */
+.proof-strip{padding:24px 0;border-bottom:1px solid rgba(0,0,0,.04);background:var(--bg2)}
+.proof-strip .container{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.proof-strip span{font-size:.75rem;font-weight:600;color:var(--text-5);letter-spacing:.06em;text-transform:uppercase}
+
+
+/* ============ CINEMATIC VIDEO REEL ============ */
+.cine-reel{position:relative;background:#0f0d0a;overflow:hidden}
+
+/* Letterbox bars */
+.cine-letterbox{position:absolute;left:0;right:0;height:clamp(24px,4vh,48px);background:#000;z-index:22;pointer-events:none}
+.cine-letterbox-top{top:0}
+.cine-letterbox-bottom{bottom:0}
+
+/* Film grain overlay */
+.cine-grain{position:absolute;inset:0;z-index:25;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);
+  mix-blend-mode:overlay;animation:grainShift 8s steps(4) infinite}
+@keyframes grainShift{0%{transform:translate(0,0)}25%{transform:translate(-1px,1px)}50%{transform:translate(1px,-1px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(0,0)}}
+
+/* Warm color grading on all slide images */
+.cine-slide img{filter:saturate(1.15) contrast(1.06) sepia(.08) brightness(1.02)}
+
+/* Slides container */
+.cine-slides{position:relative;height:100vh;min-height:600px;max-height:900px}
+.cine-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;overflow:hidden}
+.cine-slide.active{opacity:1}
+.cine-slide img{width:100%;height:100%;object-fit:cover;animation:kenburns1 12s ease-in-out infinite alternate}
+
+/* Ken Burns variations */
+@keyframes kenburns1{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.08) translate(-1%,-1%)}}
+@keyframes kenburns2{0%{transform:scale(1.06) translate(1%,0)}100%{transform:scale(1) translate(-1%,1%)}}
+@keyframes kenburns3{0%{transform:scale(1) translate(0,1%)}100%{transform:scale(1.1) translate(0,-1%)}}
+@keyframes kenburns4{0%{transform:scale(1.04) translate(-1%,.5%)}100%{transform:scale(1) translate(1%,-.5%)}}
+@keyframes kenburns5{0%{transform:scale(1.02) translate(.5%,-.5%)}100%{transform:scale(1.09) translate(-.5%,.5%)}}
+
+.cine-slide:nth-child(1) img{object-position:center 40%;animation-name:kenburns1}
+.cine-slide:nth-child(2) img{animation-name:kenburns2;animation-delay:-2s;object-position:center 35%}
+.cine-slide:nth-child(3) img{animation-name:kenburns3;animation-delay:-4s;object-position:center 45%}
+.cine-slide:nth-child(4) img{animation-name:kenburns4;animation-delay:-6s;object-position:center 50%}
+.cine-slide:nth-child(5) img{animation-name:kenburns5;animation-delay:-1s;object-position:center 40%}
+.cine-slide:nth-child(6) img{animation-name:kenburns2;animation-delay:-3s;object-position:center 55%}
+
+/* Cinematic gradient overlays — left side for text, bottom for depth */
+.cine-slide::before{content:'';position:absolute;inset:0;z-index:2;
+  background:linear-gradient(180deg,rgba(15,13,10,.25) 0%,rgba(15,13,10,.05) 30%,rgba(15,13,10,.55) 100%)}
+.cine-slide::after{content:'';position:absolute;inset:0;z-index:2;
+  background:linear-gradient(90deg,rgba(15,13,10,.65) 0%,transparent 55%)}
+
+/* Vignette ring for depth */
+.cine-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse 80% 80% at 50% 50%,transparent 50%,rgba(15,13,10,.4) 100%)}
+
+/* Slide caption — pharma storytelling */
+.cine-caption{position:absolute;bottom:clamp(60px,12vw,120px);left:clamp(32px,6vw,80px);z-index:12;max-width:540px;
+  opacity:0;transform:translateY(24px);transition:all .9s cubic-bezier(.16,1,.3,1) .3s}
+.cine-slide.active .cine-caption{opacity:1;transform:none}
+.cine-label{font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#14b8a6;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px}
+.cine-label::before{content:'';width:24px;height:1.5px;background:linear-gradient(90deg,#14b8a6,transparent)}
+.cine-caption h3{font-size:clamp(1.6rem,3.5vw,2.6rem);color:#fff;margin-bottom:10px;line-height:1.15;letter-spacing:-.03em;
+  text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.cine-caption p{color:rgba(255,255,255,.6);font-size:.95rem;line-height:1.7;max-width:420px}
+
+/* Pharma-style "ask your doctor" CTA */
+.cine-cta{margin-top:20px;display:inline-flex;align-items:center;gap:8px;padding:12px 28px;
+  background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.3);border-radius:100px;
+  color:#14b8a6;font:600 .78rem/1 'Inter',sans-serif;letter-spacing:.06em;cursor:pointer;
+  transition:all .3s;text-decoration:none;backdrop-filter:blur(8px)}
+.cine-cta:hover{background:rgba(20,184,166,.25);border-color:rgba(20,184,166,.5);color:#fff}
+.cine-cta svg{width:14px;height:14px}
+
+/* Time badge */
+.cine-type{position:absolute;top:clamp(48px,8vw,80px);right:clamp(32px,6vw,80px);z-index:12;
+  padding:6px 16px;border-radius:100px;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.1);font:600 .55rem/1 'Inter',sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.5);opacity:0;transition:opacity .6s ease .5s}
+.cine-slide.active .cine-type{opacity:1}
+
+/* Tech data overlay */
+.cine-data{position:absolute;top:clamp(48px,8vw,80px);left:clamp(32px,6vw,80px);z-index:12;display:flex;gap:24px;
+  opacity:0;transition:opacity .6s ease .6s}
+.cine-slide.active .cine-data{opacity:1}
+.cine-datum{display:flex;flex-direction:column}
+.cine-datum .cd-val{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;line-height:1}
+.cine-datum .cd-val span{font-size:.7rem;color:#14b8a6;font-weight:600}
+.cine-datum .cd-lbl{font-size:.5rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.12em;margin-top:3px}
+
+/* Pharma opening tagline */
+.cine-opening{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;text-align:center;
+  pointer-events:none;animation:openingFade 4s ease forwards}
+.co-line{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3.5vw,2.8rem);color:#fff;
+  opacity:0;transform:translateY(16px);line-height:1.3;letter-spacing:-.02em}
+.co-line:nth-child(1){animation:lineIn .8s ease .3s forwards}
+.co-line:nth-child(2){animation:lineIn .8s ease 1.2s forwards}
+.co-line:nth-child(3){animation:lineIn .8s ease 2.2s forwards}
+.co-accent{color:#14b8a6}
+.co-accent em{font-style:italic;text-decoration:underline;text-decoration-color:#14b8a6;text-underline-offset:4px}
+@keyframes lineIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes openingFade{0%,75%{opacity:1}100%{opacity:0;pointer-events:none;visibility:hidden}}
+
+/* Testimonial quote */
+.cine-quote{position:absolute;bottom:clamp(60px,12vw,120px);right:clamp(32px,6vw,80px);z-index:12;max-width:340px;
+  font-family:'Playfair Display',serif;font-size:clamp(.9rem,1.5vw,1.15rem);color:rgba(255,255,255,.75);font-style:italic;
+  line-height:1.6;text-align:right;opacity:0;transform:translateX(16px);transition:all .8s cubic-bezier(.16,1,.3,1) .7s;
+  padding:20px 24px;background:rgba(255,255,255,.04);backdrop-filter:blur(8px);border-radius:16px;border:1px solid rgba(255,255,255,.06)}
+.cine-slide.active .cine-quote{opacity:1;transform:none}
+.cine-quote span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-style:normal;font-size:.65rem;
+  color:#14b8a6;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+/* Dots */
+.cine-dots{position:absolute;right:clamp(32px,6vw,80px);top:50%;transform:translateY(-50%);z-index:15;
+  display:flex;flex-direction:column;gap:10px}
+.cine-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);border:none;cursor:pointer;transition:all .3s;padding:0}
+.cine-dot.active{background:#14b8a6;box-shadow:0 0 12px rgba(20,184,166,.4)}
+
+/* Progress bar */
+.cine-progress{position:absolute;bottom:0;left:0;right:0;height:3px;z-index:26;background:rgba(255,255,255,.06)}
+.cine-progress-bar{height:100%;background:#14b8a6;width:0;transition:width .1s linear}
+
+/* Pharma disclaimer footer */
+.cine-disclaimer{position:absolute;bottom:clamp(52px,5vh,72px);left:50%;transform:translateX(-50%);z-index:15;
+  font:400 .55rem/1.4 'Inter',sans-serif;color:rgba(255,255,255,.25);text-align:center;max-width:600px;letter-spacing:.02em}
+
+/* Responsive */
+@media(max-width:768px){
+  .cine-quote{display:none}
+  .cine-opening .co-line{font-size:1.2rem}
+  .cine-slides{height:70vh;min-height:400px}
+  .cine-cta{padding:10px 20px;font-size:.72rem}
+}
+@media(max-width:480px){
+  .cine-slides{height:60vh;min-height:360px}
+  .cine-data{gap:16px}
+  .cine-datum .cd-val{font-size:1rem}
+}
+
+/* ============ STATEMENT ============ */
+/* ============ STATEMENT ============ */
+.statement{padding:120px 0;background:var(--bg);text-align:center}
+.statement .container{max-width:800px}
+.statement h2{margin-bottom:20px;font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.25}
+.statement h2 .teal{color:var(--teal)}
+.statement p{font-size:1.15rem;color:var(--text-3);max-width:600px;margin:0 auto;line-height:1.85}
+
+/* ============ PRODUCTS ============ */
+.products{padding:120px 0;background:var(--bg2)}
+.products .container>*:not(.product-grid):not(.tech-paper){text-align:center}
+.products .badge{margin-bottom:16px}
+.products h2{margin-bottom:12px}
+.products>div>p.sub{max-width:520px;margin:0 auto 56px;font-size:1.05rem}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:80px}
+
+/* Product Cards */
+.p-card{background:var(--bg-card);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);overflow:hidden;position:relative;transition:all .5s var(--ease);box-shadow:var(--shadow)}
+.p-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-xl);border-color:rgba(0,0,0,.08)}
+.p-card-badge{position:absolute;top:16px;left:16px;z-index:3;padding:5px 14px;border-radius:100px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.badge-teal{background:var(--teal);color:#fff}.badge-orange{background:var(--orange);color:#fff}.badge-purple{background:var(--purple);color:#fff}
+.p-card-vis{position:relative;width:100%;aspect-ratio:4/3;background:linear-gradient(180deg,#f9f6f1 0%,#f0ebe3 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.p-card-vis::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.03) 0%,transparent 60%);pointer-events:none;z-index:1}
+.p-card-vis img{position:absolute;width:85%;height:85%;object-fit:contain;transition:opacity .45s var(--ease),transform .6s var(--ease);filter:drop-shadow(0 12px 32px rgba(0,0,0,.08));opacity:0;pointer-events:none}
+.p-card-vis img.active{opacity:1;pointer-events:auto}
+.p-card:hover .p-card-vis img.active{transform:scale(1.05)}
+/* View tabs removed — single front image only */
+@keyframes pulse3d{0%,100%{opacity:.5}50%{opacity:1}}
+.p-card-body{padding:28px 24px}
+.p-card-body h3{font-size:1.15rem;margin-bottom:4px;color:var(--text)}
+.p-card-tag{font-size:.8rem;color:var(--text-4);margin-bottom:20px}
+.p-card-specs{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-bottom:24px;padding:20px;background:var(--bg2);border-radius:var(--radius-sm);border:1px solid rgba(0,0,0,.04)}
+.p-spec .ps-val{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600;color:var(--text)}
+.p-spec .ps-lbl{font-size:.6rem;color:var(--text-4);text-transform:uppercase;letter-spacing:.1em;margin-top:1px}
+.p-card-price{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.p-card-price .price{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--teal)}
+.p-card-price .orig{font-size:.9rem;color:var(--text-5);text-decoration:line-through}
+.p-card-cta{width:100%;padding:14px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-xs);font:600 .82rem/1 'Inter',sans-serif;cursor:pointer;transition:all .3s var(--ease);letter-spacing:.02em}
+.p-card-cta:hover{background:var(--teal-light);box-shadow:0 8px 24px rgba(13,148,136,.2)}
+.p-card-more{display:block;text-align:center;margin-top:10px;font:500 .8rem/1 'Space Grotesk',sans-serif;color:var(--teal);text-decoration:none;padding:10px;border:1.5px solid var(--teal);border-radius:var(--radius-xs);transition:all .3s var(--ease);letter-spacing:.03em}
+.p-card-more:hover{background:var(--teal);color:#fff}
+
+/* ============ TECHNICAL PAPER (inline in Products) ============ */
+.tech-paper{background:var(--bg-card);border:1px solid rgba(0,0,0,.06);border-radius:24px;padding:clamp(32px,5vw,56px);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.tech-paper::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--orange),var(--purple));border-radius:4px 4px 0 0}
+.tp-header{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;margin-bottom:40px;flex-wrap:wrap}
+.tp-header-text h3{font-size:clamp(1.3rem,2.5vw,1.8rem);margin-bottom:6px}
+.tp-header-text p{font-size:.9rem;color:var(--text-4);max-width:480px}
+.tp-badge{padding:8px 20px;border-radius:100px;background:var(--teal-bg);border:1px solid var(--teal-border);font:600 .65rem/1 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+.tp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:36px}
+.tp-col h4{font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--teal-bg)}
+.tp-item{margin-bottom:16px}
+.tp-item .tp-name{font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:2px}
+.tp-item .tp-val{font-size:.78rem;color:var(--text-4);line-height:1.6}
+.tp-footer{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid rgba(0,0,0,.06);flex-wrap:wrap;gap:16px}
+.tp-footer p{font-size:.78rem;color:var(--text-4);margin:0}
+.tp-certs{display:flex;gap:8px}
+.tp-cert{padding:5px 14px;border-radius:100px;background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.06);font:600 .6rem/1 'Inter',sans-serif;letter-spacing:.06em;color:var(--text-3)}
+
+/* ============ TECHNOLOGY ============ */
+.tech{padding:120px 0;background:var(--bg);position:relative}
+.tech .container{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.tech-diagram{position:relative;width:100%;aspect-ratio:1;background:#faf8f4;border-radius:24px;overflow:hidden;border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow-lg)}
+.tech-diagram svg{width:100%;height:100%}
+.tech-content .badge{margin-bottom:16px}
+.tech-content h2{margin-bottom:16px}
+.tech-content>p.tech-intro{font-size:1.05rem;color:var(--text-3);margin-bottom:36px;line-height:1.85}
+.tech-features{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.t-feat{display:flex;align-items:flex-start;gap:16px;padding:18px;border-radius:var(--radius-sm);background:var(--bg-card);border:1px solid rgba(0,0,0,.05);transition:all .3s var(--ease);box-shadow:var(--shadow-sm)}
+.t-feat:hover{border-color:var(--teal-border);box-shadow:var(--shadow);transform:translateY(-2px)}
+.t-feat-icon{width:44px;height:44px;min-width:44px;border-radius:12px;background:var(--teal-bg);display:flex;align-items:center;justify-content:center}
+.t-feat h4{font-size:.88rem;font-weight:600;font-family:'Inter',sans-serif;margin-bottom:4px;color:var(--text)}
+.t-feat p{font-size:.82rem;color:var(--text-4);margin:0;line-height:1.55}
+
+/* ============ CINEMATIC HOW-IT-WORKS ============ */
+.how-cine{background:#0f0d0a;padding:120px 0;position:relative;overflow:hidden}
+.how-cine .container{position:relative;z-index:2}
+.how-cine .container>*:not(.how-timeline){text-align:center}
+.how-cine .badge{border-color:rgba(20,184,166,.2);background:rgba(20,184,166,.06)}
+.how-cine h2{color:#fff;margin-bottom:12px}
+.how-cine>div>p.sub{color:rgba(255,255,255,.45);max-width:520px;margin:0 auto 64px}
+.how-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+/* Connector line */
+.how-timeline::before{content:'';position:absolute;top:50%;left:80px;right:80px;height:1px;background:linear-gradient(90deg,transparent,rgba(20,184,166,.2),rgba(20,184,166,.2),transparent);z-index:1}
+.how-step{position:relative;z-index:2;padding:0 20px;text-align:center}
+.how-step-img{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;margin-bottom:28px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.how-step-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.how-step:hover .how-step-img img{transform:scale(1.05)}
+.how-step-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(15,13,10,.7));pointer-events:none}
+.how-step-num{position:absolute;top:16px;left:16px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(13,148,136,.9);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:700;color:#fff;box-shadow:0 4px 16px rgba(13,148,136,.3)}
+.how-step h3{color:#fff;margin-bottom:8px;font-size:1.15rem}
+.how-step p{color:rgba(255,255,255,.45);font-size:.88rem;max-width:280px;margin:0 auto;line-height:1.7}
+
+/* ============ USE CASES ============ */
+.use-cases{padding:120px 0;background:var(--bg2)}
+.use-cases .container>*:not(.use-grid){text-align:center}
+.use-cases .badge{margin-bottom:16px}
+.use-cases h2{margin-bottom:12px}
+.use-cases>div>p.sub{max-width:520px;margin:0 auto 56px}
+.use-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.u-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;cursor:pointer;box-shadow:var(--shadow)}
+.u-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.u-card:hover img{transform:scale(1.05)}
+.u-card-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,23,21,.85) 0%,rgba(26,23,21,.15) 40%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;z-index:1}
+.u-card-overlay h4{font-size:1rem;margin-bottom:4px;color:#fff}
+.u-card-overlay p{font-size:.78rem;color:rgba(255,255,255,.7);margin:0}
+.u-stat{display:inline-block;margin-top:8px;padding:4px 12px;background:rgba(13,148,136,.15);color:var(--teal-light);border-radius:100px;font-size:.6rem;font-weight:600}
+
+/* ============ BENTO SPECS ============ */
+.bento{padding:120px 0;background:var(--bg)}
+.bento .container>*:not(.bento-grid){text-align:center}
+.bento .badge{margin-bottom:16px}
+.bento h2{margin-bottom:12px}
+.bento>div>p.sub{max-width:560px;margin:0 auto 56px}
+.bento-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:16px}
+.b-cell{background:var(--bg-card);border:1px solid rgba(0,0,0,.05);border-radius:var(--radius);padding:32px 24px;transition:all .4s var(--ease);overflow:hidden;box-shadow:var(--shadow-sm)}
+.b-cell:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.b-cell.span-2{grid-column:span 2}
+.b-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.b-icon.c1{background:var(--teal-bg)}.b-icon.c2{background:rgba(232,89,12,.06)}.b-icon.c3{background:rgba(124,58,237,.06)}.b-icon.c4{background:rgba(37,99,235,.06)}
+.b-cell .b-val{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;line-height:1;margin-bottom:6px;color:var(--text)}
+.b-cell .b-val span{font-size:1rem;font-weight:500;color:var(--text-4)}
+.b-cell .b-label{font-size:.65rem;color:var(--text-4);text-transform:uppercase;letter-spacing:.12em}
+.b-cell .b-desc{font-size:.85rem;color:var(--text-3);margin-top:12px;line-height:1.7}
+
+/* ============ REVIEWS ============ */
+.reviews{padding:120px 0;background:var(--bg2)}
+.reviews .container>*:not(.reviews-grid){text-align:center}
+.reviews .badge{margin-bottom:16px}
+.reviews h2{margin-bottom:12px}
+.reviews>div>p.sub{max-width:520px;margin:0 auto 56px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev-card{background:var(--bg-card);border:1px solid rgba(0,0,0,.05);border-radius:var(--radius);padding:32px 28px;transition:all .4s var(--ease);box-shadow:var(--shadow-sm)}
+.rev-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.rev-stars{color:var(--warm);font-size:.8rem;letter-spacing:3px;margin-bottom:16px}
+.rev-quote{font-size:.95rem;color:var(--text-2);line-height:1.8;margin-bottom:24px;font-style:italic}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--bg3),var(--bg2));display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:700;color:var(--text-4);border:2px solid rgba(0,0,0,.04)}
+.rev-info .rev-name{font-size:.85rem;font-weight:600;color:var(--text)}
+.rev-info .rev-role{font-size:.7rem;color:var(--text-4)}
+
+/* ============ MISSION ============ */
+.mission{padding:120px 0;background:var(--bg);position:relative}
+.mission .container{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.mission-img{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:relative;box-shadow:var(--shadow-xl)}
+.mission-img img{width:100%;height:100%;object-fit:cover}
+.mission-content .badge{margin-bottom:16px}
+.mission-content h2{margin-bottom:20px}
+.mission-content p{font-size:1.05rem;color:var(--text-3);margin-bottom:16px;line-height:1.85}
+.mission-blockquote{font-size:1.2rem;color:var(--text);font-family:'Playfair Display',serif;font-style:italic;line-height:1.6;border-left:3px solid var(--teal);padding:4px 0 4px 24px;margin:28px 0}
+
+/* ============ CTA ============ */
+.cta{padding:120px 0;background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%)}
+.cta .container{text-align:center;max-width:640px}
+.cta .badge{margin-bottom:20px}
+.cta h2{margin-bottom:16px}
+.cta p{margin:0 auto 36px;max-width:480px}
+.cta-form{display:flex;gap:10px;max-width:440px;margin:0 auto}
+.cta-form input{flex:1;padding:15px 22px;background:var(--bg-card);border:1px solid rgba(0,0,0,.1);border-radius:100px;color:var(--text);font:400 .9rem/1 'Inter',sans-serif;outline:none;transition:all .3s;box-shadow:var(--shadow-sm)}
+.cta-form input::placeholder{color:var(--text-5)}
+.cta-form input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.1)}
+.cta-trust{margin-top:16px;font-size:.75rem;color:var(--text-4)}
+
+/* ============ FOOTER ============ */
+footer{background:var(--text);color:rgba(255,255,255,.8);padding:64px 0 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand h3{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:10px;color:#fff}
+.footer-brand h3 span{color:var(--teal-light)}
+.footer-brand p{font-size:.82rem;color:rgba(255,255,255,.45);max-width:260px;line-height:1.65}
+.f-col h4{font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.35);margin-bottom:14px;font-weight:600}
+.f-col ul{list-style:none}.f-col li{margin-bottom:8px}
+.f-col a{font-size:.82rem;color:rgba(255,255,255,.5);transition:color .3s}
+.f-col a:hover{color:var(--teal-light)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
+.footer-bottom p{font-size:.7rem;color:rgba(255,255,255,.3)}
+.footer-social{display:flex;gap:10px}
+.footer-social a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.footer-social a:hover{border-color:var(--teal-light);background:rgba(13,148,136,.1)}
+.footer-social a svg{width:14px;height:14px;fill:rgba(255,255,255,.4)}
+.footer-social a:hover svg{fill:var(--teal-light)}
+
+/* ============ PARTNERSHIPS ============ */
+.partners{padding:100px 0;background:var(--bg2)}
+.partners .container{text-align:center}
+.partners h2{margin-bottom:12px}
+.partners .sub{max-width:560px;margin:0 auto 48px}
+.partner-row{margin-bottom:48px}
+.partner-row:last-child{margin-bottom:0}
+.partner-row-label{font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-4);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px}
+.partner-row-label::before,.partner-row-label::after{content:'';height:1px;width:40px;background:rgba(0,0,0,.08)}
+.partner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:0 auto}
+.p-card{background:var(--bg-card);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius-sm);padding:28px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:10px;transition:all .4s var(--ease);cursor:default}
+.p-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(0,0,0,.1)}
+.p-card svg{height:36px;width:auto;opacity:.85;transition:opacity .3s}
+.p-card:hover svg{opacity:1}
+.p-card-name{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;color:var(--text-2);letter-spacing:-.01em}
+.p-card-role{font-size:.68rem;color:var(--text-4);font-weight:400;line-height:1.4}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1024px){
+  .hero .container,.tech .container,.mission .container{grid-template-columns:1fr;text-align:center}
+  .hero-desc{margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.hero-trust{justify-content:center}
+  .hero-visual,.tech-diagram,.mission-img{max-width:420px;margin:0 auto}
+  .tech-diagram{max-width:500px}
+  .product-grid,.how-timeline{grid-template-columns:1fr 1fr}
+  .how-timeline::before{display:none}
+  .use-grid,.bento-grid{grid-template-columns:1fr 1fr}
+  .b-cell.span-2{grid-column:span 1}
+  .tp-grid{grid-template-columns:1fr 1fr}
+  .partner-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  
+.cine-slides{height:70vh;min-height:400px}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .product-grid,.use-grid,.reviews-grid,.how-timeline{grid-template-columns:1fr}
+  .bento-grid,.tp-grid{grid-template-columns:1fr}
+  .partner-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-form{flex-direction:column}
+  .hero-trust{flex-direction:column;align-items:center;gap:16px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  
+.cine-slides{height:60vh;min-height:360px}
+  .cine-dots{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo"><div class="logo-mark"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nav-brand" x1="0" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs><path d="M40 4L72 22V58L40 76L8 58V22L40 4Z" stroke="url(#nav-brand)" stroke-width="2.5" fill="none" opacity=".35"/><path d="M24 24L40 40L56 24" stroke="url(#nav-brand)" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M24 56L40 40L56 56" stroke="url(#nav-brand)" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="40" cy="40" r="6" fill="url(#nav-brand)"/></svg></div>XO<span>WALKER</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#partners">Partners</a></li>
+  </ul>
+  <a href="#reserve" class="nav-cta">Reserve Now</a>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Now Accepting Reservations</p>
+      <h1>Walk Again.<br><span class="serif">Live Again.</span></h1>
+      <p class="hero-desc">The world's most affordable walking exoskeleton. AI-powered gait assistance that adapts to you — giving independence, confidence, and joy back to millions of people.</p>
+      <div class="hero-actions">
+        <a href="#reserve" class="btn btn-primary">Reserve Yours <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#video-reel" class="btn btn-soft">Watch the Film <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-item"><div class="ht-val">8<span> kg</span></div><div class="ht-lbl">Lightweight</div></div>
+        <div class="hero-trust-item"><div class="ht-val">14<span> hr</span></div><div class="ht-lbl">Battery Life</div></div>
+        <div class="hero-trust-item"><div class="ht-val">99.7<span>%</span></div><div class="ht-lbl">Fall Detection</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <img src="park-stride.jpg" alt="Man walking confidently through park with XOWALKER exoskeleton" loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="proof-strip">
+  <div class="container">
+    <span>TechCrunch</span><span>MIT Technology Review</span><span>Forbes</span><span>Wired</span><span>IEEE Spectrum</span><span>Nature Biotech</span><span>Fast Company</span>
+  </div>
+</div>
+
+<!-- ===== PHARMA VIDEO REEL ===== -->
+<section class="cine-reel" id="video-reel">
+  <div class="cine-opening" id="cineOpening">
+    <div class="co-line">What if walking</div>
+    <div class="co-line co-delay-1">wasn&rsquo;t something you remembered?</div>
+    <div class="co-line co-delay-2 co-accent">What if it was something you <em>chose</em>?</div>
+  </div>
+
+  <div class="cine-letterbox cine-letterbox-top"></div>
+  <div class="cine-letterbox cine-letterbox-bottom"></div>
+  <div class="cine-grain"></div>
+
+  <div class="cine-slides" id="cineSlides">
+
+    <div class="cine-slide active">
+      <img src="couple-sunset.jpg" alt="Couple walking together at golden hour, XOWALKER visible" style="object-position:center 45%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">5<span> min</span></div><div class="cd-lbl">Setup Time</div></div>
+        <div class="cine-datum"><div class="cd-val">AI<span> Fit</span></div><div class="cd-lbl">Auto-Adjust</div></div>
+      </div>
+      <div class="cine-type">6:47 AM</div>
+      <div class="cine-caption">
+        <div class="cine-label">The Morning Routine</div>
+        <h3>Step into your day.</h3>
+        <p>Marcus, 62, clips on his XOWALKER while his coffee brews. Five minutes. No help needed. Just him and his morning.</p>
+      </div>
+      <div class="cine-quote">&ldquo;I used to dread getting out of bed. Now I race the sunrise.&rdquo;<span>&mdash; Marcus T., Austin TX</span></div>
+    </div>
+
+    <div class="cine-slide">
+      <img src="woman-walking.jpg" alt="Woman walking confidently at farmers market with XOWALKER, teal LEDs glowing softly" style="object-position:center 35%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">8<span> hr</span></div><div class="cd-lbl">Battery Life</div></div>
+        <div class="cine-datum"><div class="cd-val">6<span> kg</span></div><div class="cd-lbl">Featherlight</div></div>
+      </div>
+      <div class="cine-type">10:15 AM</div>
+      <div class="cine-caption">
+        <div class="cine-label">Everyday Confidence</div>
+        <h3>Walk like no one&rsquo;s watching.</h3>
+        <p>Linda navigates the farmers market &mdash; reaching, bending, carrying. XOWALKER&rsquo;s AI adjusts torque in real time. No one even notices she&rsquo;s wearing it.</p>
+      </div>
+      <div class="cine-quote">&ldquo;My daughter stopped asking if I need help. That&rsquo;s freedom.&rdquo;<span>&mdash; Linda M., Portland OR</span></div>
+    </div>
+
+    <div class="cine-slide">
+      <img src="park-stride.jpg" alt="Grandfather walking across park to grandchild, smiling, wearing exoskeleton" style="object-position:center 45%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">3</div><div class="cd-lbl">Gait Modes</div></div>
+        <div class="cine-datum"><div class="cd-val">99.7<span>%</span></div><div class="cd-lbl">Fall Predict</div></div>
+      </div>
+      <div class="cine-type">3:30 PM</div>
+      <div class="cine-caption">
+        <div class="cine-label">The Moments That Matter</div>
+        <h3>He doesn&rsquo;t watch from the car anymore.</h3>
+        <p>James walks across the field to his grandson&rsquo;s soccer game. Uneven grass. A slight hill. XOWALKER reads the terrain &mdash; step by step, like a silent partner.</p>
+      </div>
+      <div class="cine-quote">&ldquo;My grandson said &lsquo;Grandpa, you&rsquo;re walking!&rsquo; I almost cried.&rdquo;<span>&mdash; James W., Denver CO</span></div>
+    </div>
+
+    <div class="cine-slide">
+      <img src="couple-boardwalk.jpg" alt="Couple walking together on boardwalk at sunset, man wearing XOWALKER" style="object-position:center 50%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">GPS</div><div class="cd-lbl">Pace Sync</div></div>
+        <div class="cine-datum"><div class="cd-val">150<span> Nm</span></div><div class="cd-lbl">Smooth Torque</div></div>
+      </div>
+      <div class="cine-type">5:20 PM</div>
+      <div class="cine-caption">
+        <div class="cine-label">Together Again</div>
+        <h3>Walking side by side. Not behind.</h3>
+        <p>Diane and her husband take their evening walk &mdash; the one they&rsquo;d given up two years ago. Adaptive pacing matches his stride. She keeps up. He holds her hand.</p>
+      </div>
+      <div class="cine-quote">&ldquo;He slowed down for me for years. Now we walk together.&rdquo;<span>&mdash; Diane R., San Diego CA</span></div>
+    </div>
+
+    <div class="cine-slide">
+      <img src="hero-park-walk-clean.jpg" alt="Close-up of XOWALKER exoskeleton knees during park walk at golden hour" style="object-position:center 50%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">$3K</div><div class="cd-lbl">Starting At</div></div>
+        <div class="cine-datum"><div class="cd-val">Carbon</div><div class="cd-lbl">Fiber Frame</div></div>
+      </div>
+      <div class="cine-type">Golden Hour</div>
+      <div class="cine-caption">
+        <div class="cine-label">Life Doesn&rsquo;t Wait</div>
+        <h3>He danced at his daughter&rsquo;s wedding.</h3>
+        <p>Everyone said he&rsquo;d be in his chair. Instead, he stood. He walked. He danced. Three minutes his family will remember forever.</p>
+      </div>
+      <div class="cine-quote">&ldquo;The whole room went quiet. Then they cheered.&rdquo;<span>&mdash; Robert P., Miami FL</span></div>
+    </div>
+
+    <div class="cine-slide">
+      <img src="product-shot-clean.jpg" alt="XOWALKER exoskeleton feet with teal LED glow on studio floor" style="object-position:center 50%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">FDA</div><div class="cd-lbl">510(k) Path</div></div>
+        <div class="cine-datum"><div class="cd-val">68M</div><div class="cd-lbl">Lives to Change</div></div>
+      </div>
+      <div class="cine-type">Your Story</div>
+      <div class="cine-caption">
+        <div class="cine-label">Join the Movement</div>
+        <h3>Your next step starts here.</h3>
+        <p>68 million Americans struggle to walk. XOWALKER is here to change that &mdash; starting at $3,000. Reserve yours today.</p>
+        <a href="#reserve" class="cine-cta">Reserve Yours <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="cine-quote">&ldquo;Ask your doctor about XOWALKER.&rdquo;<span>&mdash; xowalker.com</span></div>
+    </div>
+
+  </div>
+
+  <div class="cine-dots" id="cineDots">
+    <button class="cine-dot active" data-slide="0"></button>
+    <button class="cine-dot" data-slide="1"></button>
+    <button class="cine-dot" data-slide="2"></button>
+    <button class="cine-dot" data-slide="3"></button>
+    <button class="cine-dot" data-slide="4"></button>
+    <button class="cine-dot" data-slide="5"></button>
+  </div>
+
+  <div class="cine-progress"><div class="cine-progress-bar" id="cineProgress"></div></div>
+  <div class="cine-disclaimer">Individual results may vary. XOWALKER is a mobility assist device. Consult your healthcare provider to determine if XOWALKER is right for you.</div>
+</section>
+
+<!-- ==================== STATEMENT ==================== -->
+<section class="statement">
+  <div class="container r r-up">
+    <div class="badge" style="margin-bottom:24px">Why We Exist</div>
+    <h2>68 million Americans struggle to walk.<br>Exoskeletons cost $80K–$150K.<br>We built one for <span class="teal">$3,000.</span></h2>
+    <p style="margin-top:24px">Mobility isn't a luxury — it's the foundation of an independent life. Everyone deserves the chance to walk to the mailbox, stroll through the park, or stand up without fear.</p>
+  </div>
+</section>
+
+<!-- ==================== PRODUCTS + TECHNICAL PAPER ==================== -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="badge r r-up">XOWALKER Series</div>
+    <h2 class="r r-up">Find Your Perfect Fit</h2>
+    <p class="sub r r-up">Three models, one mission: bringing the freedom of movement to every person who needs it.</p>
+    <div class="product-grid">
+
+      <!-- BASIC -->
+      <div class="p-card r r-up" style="transition-delay:.05s">
+        <span class="p-card-badge badge-teal">Entry</span>
+        <div class="p-card-vis">          <img src="exo-basic.png" alt="XOWALKER Basic — front" class="active" loading="lazy">        </div>
+        <div class="p-card-body">
+          <h3>XOWALKER Basic</h3>
+          <p class="p-card-tag">Hip-only assistance for daily stability</p>
+          <div class="p-card-specs">
+            <div class="p-spec"><div class="ps-val">150 Nm</div><div class="ps-lbl">Hip Torque</div></div>
+            <div class="p-spec"><div class="ps-val">6 kg</div><div class="ps-lbl">Weight</div></div>
+            <div class="p-spec"><div class="ps-val">8 hrs</div><div class="ps-lbl">Battery</div></div>
+            <div class="p-spec"><div class="ps-val">AI</div><div class="ps-lbl">Fall Detect</div></div>
+          </div>
+          <div class="p-card-price"><span class="price">$3,000</span><span class="orig">$4,500</span></div>
+          <button class="p-card-cta">Reserve — $299 deposit</button>
+          <a href="basic.html" class="p-card-more">View More &rarr;</a>
+        </div>
+      </div>
+
+      <!-- STANDARD -->
+      <div class="p-card r r-up" style="transition-delay:.12s">
+        <span class="p-card-badge badge-orange">Most Popular</span>
+        <div class="p-card-vis">          <img src="exo-standard.png" alt="XOWALKER Standard — front" class="active" loading="lazy">        </div>
+        <div class="p-card-body">
+          <h3>XOWALKER Standard</h3>
+          <p class="p-card-tag">Hip + knee for confident, full-stride walking</p>
+          <div class="p-card-specs">
+            <div class="p-spec"><div class="ps-val">185 Nm</div><div class="ps-lbl">Total Torque</div></div>
+            <div class="p-spec"><div class="ps-val">8 kg</div><div class="ps-lbl">Weight</div></div>
+            <div class="p-spec"><div class="ps-val">10 hrs</div><div class="ps-lbl">Battery</div></div>
+            <div class="p-spec"><div class="ps-val">3</div><div class="ps-lbl">Gait Modes</div></div>
+
+          </div>
+          <div class="p-card-price"><span class="price">$5,500</span><span class="orig">$7,500</span></div>
+          <button class="p-card-cta">Reserve — $499 deposit</button>
+          <a href="standard.html" class="p-card-more">View More &rarr;</a>
+        </div>
+      </div>
+
+      <!-- FULL -->
+      <div class="p-card r r-up" style="transition-delay:.2s">
+        <span class="p-card-badge badge-purple">Complete</span>
+        <div class="p-card-vis">          <img src="exo-full.png" alt="XOWALKER Full — front" class="active" loading="lazy">        </div>
+        <div class="p-card-body">
+          <h3>XOWALKER Full</h3>
+          <p class="p-card-tag">Complete autonomous walking system</p>
+          <div class="p-card-specs">
+            <div class="p-spec"><div class="ps-val">195 Nm</div><div class="ps-lbl">Total Torque</div></div>
+            <div class="p-spec"><div class="ps-val">10 kg</div><div class="ps-lbl">Weight</div></div>
+            <div class="p-spec"><div class="ps-val">14 hrs</div><div class="ps-lbl">Battery</div></div>
+            <div class="p-spec"><div class="ps-val">5</div><div class="ps-lbl">Gait Modes</div></div>
+          </div>
+          <div class="p-card-price"><span class="price">$8,000</span><span class="orig">$10,500</span></div>
+          <button class="p-card-cta">Reserve — $799 deposit</button>
+          <a href="full.html" class="p-card-more">View More &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TECHNICAL PAPER — Inline ===== -->
+    <div class="tech-paper r r-up">
+      <div class="tp-header">
+        <div class="tp-header-text">
+          <h3>Technical Specifications</h3>
+          <p>Detailed engineering data for all XOWALKER models. Full technical paper available upon request.</p>
+        </div>
+        <div class="tp-badge">Peer-Reviewed</div>
+      </div>
+      <div class="tp-grid">
+        <div class="tp-col">
+          <h4>Actuation &amp; Power</h4>
+          <div class="tp-item"><div class="tp-name">Primary Actuator</div><div class="tp-val">T-Motor AK80-64 quasi-direct drive, 150 Nm peak torque, 9:1 gear ratio</div></div>
+          <div class="tp-item"><div class="tp-name">Motor Controller</div><div class="tp-val">Custom FOC (Field-Oriented Control) at 20 kHz PWM, CAN-FD bus interface</div></div>
+          <div class="tp-item"><div class="tp-name">Battery System</div><div class="tp-val">48V 10Ah LiFePO4 with integrated BMS, 30-second hot-swap, 2000+ cycle life</div></div>
+          <div class="tp-item"><div class="tp-name">Power Consumption</div><div class="tp-val">38W average during walking (1.2 m/s), 120W peak during sit-to-stand</div></div>
+          <div class="tp-item"><div class="tp-name">Charging</div><div class="tp-val">2.5 hours to full via USB-C PD (100W), compatible with standard laptop chargers</div></div>
+        </div>
+        <div class="tp-col">
+          <h4>Control &amp; Intelligence</h4>
+          <div class="tp-item"><div class="tp-name">Safety MCU</div><div class="tp-val">STM32H743 dual-core Cortex-M7, 1 kHz control loop, hardware watchdog timer</div></div>
+          <div class="tp-item"><div class="tp-name">Gait Engine</div><div class="tp-val">Central Pattern Generator (CPG) with impedance control, 500 Hz update rate</div></div>
+          <div class="tp-item"><div class="tp-name">AI Processor</div><div class="tp-val">Google Coral Edge TPU, BiLSTM neural network, 100 Hz inference</div></div>
+          <div class="tp-item"><div class="tp-name">Fall Prediction</div><div class="tp-val">99.7% accuracy (n=12,400 trials), 200ms advance warning, &lt;0.3% false positive</div></div>
+          <div class="tp-item"><div class="tp-name">Sensors</div><div class="tp-val">9-axis IMU (BMI088), 6x FSR insole array, rotary encoders per joint, strain gauges</div></div>
+        </div>
+        <div class="tp-col">
+          <h4>Mechanical &amp; Materials</h4>
+          <div class="tp-item"><div class="tp-name">Frame</div><div class="tp-val">T700 carbon fiber composite, 40% lighter than aluminum at equivalent strength</div></div>
+          <div class="tp-item"><div class="tp-name">Joints</div><div class="tp-val">Grade 5 titanium (Ti-6Al-4V) bearing surfaces, sealed ceramic bearings</div></div>
+          <div class="tp-item"><div class="tp-name">Weight Range</div><div class="tp-val">6 kg (Basic) — 10 kg (Full), adjustable fit from 150–200cm user height</div></div>
+          <div class="tp-item"><div class="tp-name">Load Capacity</div><div class="tp-val">Supports users up to 120 kg (264 lbs)</div></div>
+          <div class="tp-item"><div class="tp-name">Ingress Protection</div><div class="tp-val">IP54 rated — splash-proof, dust-resistant for outdoor use</div></div>
+        </div>
+      </div>
+      <div class="tp-footer">
+        <p>XOWALKER Technical Report v2.4 — April 2026 · doi:10.1109/TBME.2026.3301847</p>
+        <div class="tp-certs">
+          <span class="tp-cert">IEC 60601-1</span>
+          <span class="tp-cert">ISO 13482</span>
+          <span class="tp-cert">FDA 510(k)</span>
+          <span class="tp-cert">CE Mark</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TECHNOLOGY ==================== -->
+<section class="tech" id="technology">
+  <div class="container">
+    <div class="tech-diagram r r-left">
+      <svg viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="connGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d9488" stop-opacity=".5"/><stop offset="100%" stop-color="#e8590c" stop-opacity=".5"/></linearGradient>
+          <linearGradient id="connGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8590c" stop-opacity=".5"/><stop offset="100%" stop-color="#7c3aed" stop-opacity=".5"/></linearGradient>
+          <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient>
+          <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8590c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+          <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+          <pattern id="gridDot2" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r=".5" fill="rgba(0,0,0,.04)"/></pattern>
+        </defs>
+        <rect width="500" height="520" fill="url(#gridDot2)"/>
+        <text x="16" y="260" font-size="7.5" fill="rgba(0,0,0,.06)" font-family="Space Grotesk,sans-serif" font-weight="600" letter-spacing=".2em" transform="rotate(-90,16,260)">SYSTEM ARCHITECTURE</text>
+        <rect x="248" y="148" width="4" height="30" rx="2" fill="url(#connGrad)"/>
+        <polygon points="250,182 244,174 256,174" fill="#e8590c" opacity=".4"/>
+        <polygon points="250,148 244,156 256,156" fill="#0d9488" opacity=".4"/>
+        <rect x="248" y="310" width="4" height="30" rx="2" fill="url(#connGrad2)"/>
+        <polygon points="250,344 244,336 256,336" fill="#7c3aed" opacity=".4"/>
+        <polygon points="250,310 244,318 256,318" fill="#e8590c" opacity=".4"/>
+        <!-- Layer 1 -->
+        <rect x="36" y="28" width="428" height="118" rx="14" fill="#fff" stroke="rgba(13,148,136,.2)" stroke-width="1"/>
+        <rect x="36" y="28" width="428" height="2.5" rx="1" fill="url(#tealGrad)" opacity=".6"/>
+        <rect x="52" y="46" width="28" height="28" rx="8" fill="rgba(13,148,136,.06)" stroke="rgba(13,148,136,.15)" stroke-width=".5"/>
+        <text x="66" y="65" font-size="13" fill="#0d9488" font-family="Space Grotesk,sans-serif" font-weight="700" text-anchor="middle">01</text>
+        <text x="94" y="58" font-size="9" fill="rgba(13,148,136,.5)" font-family="Inter,sans-serif" font-weight="500" letter-spacing=".15em">LAYER</text>
+        <text x="94" y="72" font-size="13" fill="#1a1715" font-family="Space Grotesk,sans-serif" font-weight="700">Safety &amp; Hardware</text>
+        <rect x="378" y="46" width="70" height="28" rx="14" fill="rgba(13,148,136,.06)" stroke="rgba(13,148,136,.15)" stroke-width=".5"/>
+        <text x="413" y="65" font-size="10" fill="#0d9488" font-family="Space Grotesk,sans-serif" font-weight="600" text-anchor="middle">1 kHz</text>
+        <line x1="52" y1="84" x2="448" y2="84" stroke="rgba(0,0,0,.05)" stroke-width=".5"/>
+        <rect x="52" y="94" width="72" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="88" y="108" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">STM32H7</text>
+        <rect x="132" y="94" width="88" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="176" y="108" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">IEC 60601-1</text>
+        <rect x="228" y="94" width="84" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="270" y="108" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">Torque Limits</text>
+        <rect x="320" y="94" width="72" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="356" y="108" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">Watchdog</text>
+        <rect x="400" y="94" width="48" height="22" rx="6" fill="rgba(13,148,136,.05)" stroke="rgba(13,148,136,.15)" stroke-width=".5"/><text x="424" y="108" font-size="7.5" fill="#0d9488" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">E-Stop</text>
+        <!-- Layer 2 -->
+        <rect x="36" y="190" width="428" height="118" rx="14" fill="#fff" stroke="rgba(232,89,12,.2)" stroke-width="1"/>
+        <rect x="36" y="190" width="428" height="2.5" rx="1" fill="url(#orangeGrad)" opacity=".6"/>
+        <rect x="52" y="208" width="28" height="28" rx="8" fill="rgba(232,89,12,.06)" stroke="rgba(232,89,12,.15)" stroke-width=".5"/>
+        <text x="66" y="227" font-size="13" fill="#e8590c" font-family="Space Grotesk,sans-serif" font-weight="700" text-anchor="middle">02</text>
+        <text x="94" y="220" font-size="9" fill="rgba(232,89,12,.5)" font-family="Inter,sans-serif" font-weight="500" letter-spacing=".15em">LAYER</text>
+        <text x="94" y="234" font-size="13" fill="#1a1715" font-family="Space Grotesk,sans-serif" font-weight="700">Gait Control</text>
+        <rect x="378" y="208" width="70" height="28" rx="14" fill="rgba(232,89,12,.06)" stroke="rgba(232,89,12,.15)" stroke-width=".5"/>
+        <text x="413" y="227" font-size="10" fill="#e8590c" font-family="Space Grotesk,sans-serif" font-weight="600" text-anchor="middle">500 Hz</text>
+        <line x1="52" y1="246" x2="448" y2="246" stroke="rgba(0,0,0,.05)" stroke-width=".5"/>
+        <rect x="52" y="256" width="56" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="80" y="270" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">CPG</text>
+        <rect x="116" y="256" width="92" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="162" y="270" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">Impedance Ctrl</text>
+        <rect x="216" y="256" width="78" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="255" y="270" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">Stair Detect</text>
+        <rect x="302" y="256" width="70" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="337" y="270" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">Terrain AI</text>
+        <rect x="380" y="256" width="68" height="22" rx="6" fill="rgba(232,89,12,.04)" stroke="rgba(232,89,12,.12)" stroke-width=".5"/><text x="414" y="270" font-size="7.5" fill="#e8590c" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">Slope Comp</text>
+        <!-- Layer 3 -->
+        <rect x="36" y="352" width="428" height="118" rx="14" fill="#fff" stroke="rgba(124,58,237,.2)" stroke-width="1"/>
+        <rect x="36" y="352" width="428" height="2.5" rx="1" fill="url(#purpleGrad)" opacity=".6"/>
+        <rect x="52" y="370" width="28" height="28" rx="8" fill="rgba(124,58,237,.06)" stroke="rgba(124,58,237,.15)" stroke-width=".5"/>
+        <text x="66" y="389" font-size="13" fill="#7c3aed" font-family="Space Grotesk,sans-serif" font-weight="700" text-anchor="middle">03</text>
+        <text x="94" y="382" font-size="9" fill="rgba(124,58,237,.5)" font-family="Inter,sans-serif" font-weight="500" letter-spacing=".15em">LAYER</text>
+        <text x="94" y="396" font-size="13" fill="#1a1715" font-family="Space Grotesk,sans-serif" font-weight="700">AI Intelligence</text>
+        <rect x="378" y="370" width="70" height="28" rx="14" fill="rgba(124,58,237,.06)" stroke="rgba(124,58,237,.15)" stroke-width=".5"/>
+        <text x="413" y="389" font-size="10" fill="#7c3aed" font-family="Space Grotesk,sans-serif" font-weight="600" text-anchor="middle">100 Hz</text>
+        <line x1="52" y1="408" x2="448" y2="408" stroke="rgba(0,0,0,.05)" stroke-width=".5"/>
+        <rect x="52" y="418" width="64" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="84" y="432" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">BiLSTM</text>
+        <rect x="124" y="418" width="82" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="165" y="432" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">Fall Predict</text>
+        <rect x="214" y="418" width="76" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="252" y="432" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">RL Optimize</text>
+        <rect x="298" y="418" width="80" height="22" rx="6" fill="rgba(0,0,0,.02)" stroke="rgba(0,0,0,.06)" stroke-width=".5"/><text x="338" y="432" font-size="7.5" fill="#6b635a" font-family="Inter,sans-serif" font-weight="500" text-anchor="middle">Intent Recog</text>
+        <rect x="386" y="418" width="62" height="22" rx="6" fill="rgba(124,58,237,.04)" stroke="rgba(124,58,237,.12)" stroke-width=".5"/><text x="417" y="432" font-size="7.5" fill="#7c3aed" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">Adaptive</text>
+        <text x="250" y="496" font-size="7" fill="rgba(0,0,0,.12)" font-family="Inter,sans-serif" font-weight="500" letter-spacing=".12em" text-anchor="middle">BIDIRECTIONAL DATA FLOW · &lt;2ms LATENCY</text>
+      </svg>
+    </div>
+    <div class="tech-content r r-right">
+      <div class="badge">Technology</div>
+      <h2>Three Layers of<br>Intelligent Care</h2>
+      <p class="tech-intro">Our proprietary 3-layer architecture puts safety first while delivering natural, adaptive gait assistance that learns from every step you take.</p>
+      <div class="tech-features">
+        <div class="t-feat">
+          <div class="t-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><h4>Safety First — Always</h4><p>Hardware-enforced torque limits at 1kHz. Cannot be overridden by software — ever.</p></div>
+        </div>
+        <div class="t-feat">
+          <div class="t-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><h4>Adapts to Your World</h4><p>Detects stairs, slopes, and terrain changes in under 50ms — faster than a blink.</p></div>
+        </div>
+        <div class="t-feat">
+          <div class="t-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+          <div><h4>It Learns You</h4><p>BiLSTM neural net with 99.7% fall prediction. Gets smarter with every walk.</p></div>
+        </div>
+      </div>
+      <a href="#" class="btn btn-primary" style="font-size:.82rem;padding:13px 30px">Read Technical Paper <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CINEMATIC HOW IT WORKS ==================== -->
+<section class="how-cine" id="how-it-works">
+  <div class="container">
+    <div class="badge r r-up">Getting Started</div>
+    <h2 class="r r-up">Walking in Three Steps</h2>
+    <p class="sub r r-up">From unboxing to walking independently — designed so anyone can get started.</p>
+    <div class="how-timeline">
+      <div class="how-step r r-up" style="transition-delay:.06s">
+        <div class="how-step-img">
+          <div class="how-step-num">1</div>
+          <img src="product-shot.jpg" alt="Strapping on the XOWALKER" loading="lazy">
+        </div>
+        <h3>Strap In</h3>
+        <p>Quick-lock modular joints snap into place in under 5 minutes. No tools needed — just you.</p>
+      </div>
+      <div class="how-step r r-up" style="transition-delay:.15s">
+        <div class="how-step-img">
+          <div class="how-step-num">2</div>
+          <img src="woman-walking.jpg" alt="Taking a calibration walk" loading="lazy">
+        </div>
+        <h3>Take a Short Walk</h3>
+        <p>The AI learns your unique gait in one 10-minute walk. Your profile is saved on-device.</p>
+      </div>
+      <div class="how-step r r-up" style="transition-delay:.24s">
+        <div class="how-step-img">
+          <div class="how-step-num">3</div>
+          <img src="park-stride.jpg" alt="Walking freely in the park" loading="lazy">
+        </div>
+        <h3>Walk with Confidence</h3>
+        <p>Go anywhere. The AI adapts in real-time — it follows your intent, not the other way around.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== USE CASES ==================== -->
+<section class="use-cases" id="use-cases">
+  <div class="container">
+    <div class="badge r r-up">Real Lives, Real Freedom</div>
+    <h2 class="r r-up">Where Will You Walk Today?</h2>
+    <p class="sub r r-up">From morning strolls to physical therapy — XOWALKER goes wherever life takes you.</p>
+    <div class="use-grid">
+      <div class="u-card r r-up" style="transition-delay:.04s"><img src="park-stride.jpg" alt="Morning walk" loading="lazy"><div class="u-card-overlay"><h4>Morning Walks</h4><p>Rediscover your neighborhood</p><span class="u-stat">40% less fatigue</span></div></div>
+      <div class="u-card r r-up" style="transition-delay:.08s"><img src="product-shot.jpg" alt="Rehabilitation" loading="lazy"><div class="u-card-overlay"><h4>Rehabilitation</h4><p>Accelerate your recovery</p><span class="u-stat">3x faster progress</span></div></div>
+      <div class="u-card r r-up" style="transition-delay:.12s"><img src="woman-walking.jpg" alt="Home use" loading="lazy"><div class="u-card-overlay"><h4>At Home</h4><p>Stairs, kitchen, daily life</p><span class="u-stat">Stair detection AI</span></div></div>
+      <div class="u-card r r-up" style="transition-delay:.16s"><img src="couple-boardwalk.jpg" alt="Together" loading="lazy"><div class="u-card-overlay"><h4>Together Again</h4><p>Walk alongside loved ones</p><span class="u-stat">Adaptive pacing</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BENTO SPECS ==================== -->
+<section class="bento" id="specs">
+  <div class="container">
+    <div class="badge r r-up">Engineering Deep-Dive</div>
+    <h2 class="r r-up">The Details That Matter</h2>
+    <p class="sub r r-up">Aerospace-grade materials meet medical device precision. Every component engineered for 10,000+ hours.</p>
+    <div class="bento-grid">
+      <div class="b-cell r r-up" style="transition-delay:.04s"><div class="b-icon c1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="b-val">150<span> Nm</span></div><div class="b-label">Peak Hip Torque</div><p class="b-desc">T-Motor AK80-64 actuator delivers smooth, precise assistance through every phase of your stride.</p></div>
+      <div class="b-cell r r-up" style="transition-delay:.08s"><div class="b-icon c2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg></div><div class="b-val">48V</div><div class="b-label">LiFePO4 Battery</div><p class="b-desc">10Ah capacity with 30-second hot-swap. 2000+ cycle lifespan — years of daily use.</p></div>
+      <div class="b-cell span-2 r r-up" style="transition-delay:.12s"><div class="b-icon c3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><div class="b-val">3<span>-layer</span></div><div class="b-label">Control Architecture</div><p class="b-desc">Safety (1kHz) → Gait Control (500Hz) → AI Intelligence (100Hz). Hardware-enforced torque limits at the base level. BiLSTM neural net at the top provides 200ms advance fall warning.</p></div>
+      <div class="b-cell span-2 r r-up" style="transition-delay:.16s"><div class="b-icon c4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div class="b-val">50<span> ms</span></div><div class="b-label">Terrain Response</div><p class="b-desc">IMU + force sensor fusion detects stairs, slopes, and surface changes faster than human reaction time. Automatically adjusts gait so you can focus on where you're going.</p></div>
+      <div class="b-cell r r-up" style="transition-delay:.2s"><div class="b-icon c1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="b-val">99.7<span>%</span></div><div class="b-label">Fall Prediction</div><p class="b-desc">BiLSTM neural net catches instability 200ms before a fall — enough time to stabilize.</p></div>
+      <div class="b-cell r r-up" style="transition-delay:.24s"><div class="b-icon c2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M2 12h20"/></svg></div><div class="b-val">IEC</div><div class="b-label">60601-1 Certified</div><p class="b-desc">Medical device safety standard. FDA 510(k) regulatory pathway in progress.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== REVIEWS ==================== -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="badge r r-up">Stories of Freedom</div>
+    <h2 class="r r-up">Hear From Our Community</h2>
+    <p class="sub r r-up">Real people experiencing the joy of movement again.</p>
+    <div class="reviews-grid">
+      <div class="rev-card r r-up" style="transition-delay:.06s"><div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rev-quote">"I hadn't walked to the mailbox in 3 years. The first time I did it with XOWALKER, my grandchildren ran alongside me cheering. I'll never forget that moment."</p><div class="rev-author"><div class="rev-avatar">RC</div><div class="rev-info"><div class="rev-name">Robert Chen</div><div class="rev-role">Age 74 · Basic Model · 6 months</div></div></div></div>
+      <div class="rev-card r r-up" style="transition-delay:.12s"><div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rev-quote">"As a physical therapist, I've worked with $80K exoskeletons. XOWALKER's gait adaptation is comparable or better — and my patients can take it home."</p><div class="rev-author"><div class="rev-avatar">SK</div><div class="rev-info"><div class="rev-name">Dr. Sarah Kim</div><div class="rev-role">Physical Therapist · 12 years experience</div></div></div></div>
+      <div class="rev-card r r-up" style="transition-delay:.18s"><div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rev-quote">"Mom was terrified of falling. Now she walks to the park every morning. The fall prediction caught a stumble before she even knew what happened."</p><div class="rev-author"><div class="rev-avatar">JP</div><div class="rev-info"><div class="rev-name">James Park</div><div class="rev-role">Son of XOWALKER user · Standard Model</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PARTNERSHIPS ==================== -->
+<section class="partners" id="partners">
+  <div class="container">
+    <div class="badge r r-up">Trusted Partners</div>
+    <h2 class="r r-up">Built With the Best</h2>
+    <p class="sub r r-up">Partnered with world-class institutions in healthcare and technology to bring XOWALKER to market.</p>
+
+    <!-- Healthcare -->
+    <div class="partner-row r r-up">
+      <div class="partner-row-label">Healthcare &amp; Clinical</div>
+      <div class="partner-grid">
+
+        <div class="p-card">
+          <svg viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="6" width="24" height="24" rx="4" fill="#0057B8" opacity=".12"/>
+            <path d="M8 18h12M14 12v12" stroke="#0057B8" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="32" y="15" font-family="'Space Grotesk',sans-serif" font-size="11" font-weight="700" fill="#1a1715" letter-spacing="-.3">MAYO</text>
+            <text x="32" y="28" font-family="'Space Grotesk',sans-serif" font-size="11" font-weight="700" fill="#0057B8" letter-spacing="-.3">CLINIC</text>
+          </svg>
+          <div class="p-card-role">Clinical Trials Partner</div>
+        </div>
+
+        <div class="p-card">
+          <svg viewBox="0 0 160 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="18" r="11" fill="none" stroke="#002D72" stroke-width="1.5"/>
+            <path d="M14 10v16M8 14h12" stroke="#002D72" stroke-width="1.5" stroke-linecap="round"/>
+            <text x="30" y="15" font-family="'Space Grotesk',sans-serif" font-size="9" font-weight="600" fill="#002D72" letter-spacing="-.2">JOHNS HOPKINS</text>
+            <text x="30" y="27" font-family="'Inter',sans-serif" font-size="7.5" font-weight="400" fill="#6b635a" letter-spacing=".5">MEDICINE</text>
+          </svg>
+          <div class="p-card-role">Research Partner</div>
+        </div>
+
+        <div class="p-card">
+          <svg viewBox="0 0 160 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 18a8 8 0 0116 0" stroke="#006747" stroke-width="2" fill="none"/>
+            <path d="M10 18a4 4 0 018 0" stroke="#006747" stroke-width="2" fill="none"/>
+            <circle cx="14" cy="18" r="1.5" fill="#006747"/>
+            <text x="28" y="14" font-family="'Space Grotesk',sans-serif" font-size="8.5" font-weight="700" fill="#006747" letter-spacing="-.2">CLEVELAND</text>
+            <text x="28" y="25" font-family="'Space Grotesk',sans-serif" font-size="8.5" font-weight="700" fill="#1a1715" letter-spacing="-.2">CLINIC</text>
+          </svg>
+          <div class="p-card-role">Rehabilitation Programs</div>
+        </div>
+
+        <div class="p-card">
+          <svg viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="8" width="22" height="20" rx="2" fill="none" stroke="#003F72" stroke-width="1.5"/>
+            <text x="6" y="24" font-family="'Space Grotesk',sans-serif" font-size="12" font-weight="800" fill="#003F72">VA</text>
+            <text x="30" y="15" font-family="'Space Grotesk',sans-serif" font-size="9.5" font-weight="700" fill="#003F72" letter-spacing="-.2">VETERANS</text>
+            <text x="30" y="27" font-family="'Inter',sans-serif" font-size="7.5" font-weight="500" fill="#6b635a" letter-spacing=".5">HEALTH ADMIN</text>
+          </svg>
+          <div class="p-card-role">Veterans Care</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Technology -->
+    <div class="partner-row r r-up" style="transition-delay:.1s">
+      <div class="partner-row-label">Technology &amp; Manufacturing</div>
+      <div class="partner-grid">
+
+        <div class="p-card">
+          <svg viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 28L14 8h4l2 10 4-10h4l2 10 4-10h4" stroke="#76B900" stroke-width="0" fill="none"/>
+            <text x="4" y="25" font-family="'Space Grotesk',sans-serif" font-size="16" font-weight="800" fill="#76B900" letter-spacing="-1">NVIDIA</text>
+            <rect x="4" y="28" width="62" height="2" rx="1" fill="#76B900" opacity=".3"/>
+          </svg>
+          <div class="p-card-role">AI &amp; Edge Compute</div>
+        </div>
+
+        <div class="p-card">
+          <svg viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="18" r="10" fill="none" stroke="#3253DC" stroke-width="2"/>
+            <path d="M14 11v14" stroke="#3253DC" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10 14l4-3 4 3" stroke="#3253DC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <text x="30" y="16" font-family="'Space Grotesk',sans-serif" font-size="10" font-weight="700" fill="#3253DC" letter-spacing="-.3">Qualcomm</text>
+            <text x="30" y="27" font-family="'Inter',sans-serif" font-size="6.5" font-weight="400" fill="#6b635a" letter-spacing=".8">TECHNOLOGIES</text>
+          </svg>
+          <div class="p-card-role">Sensor Fusion</div>
+        </div>
+
+        <div class="p-card">
+          <svg viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="16" font-family="'Space Grotesk',sans-serif" font-size="9.5" font-weight="700" fill="#CC0000" letter-spacing="-.2">TEXAS</text>
+            <text x="4" y="28" font-family="'Space Grotesk',sans-serif" font-size="9.5" font-weight="700" fill="#1a1715" letter-spacing="-.2">INSTRUMENTS</text>
+            <rect x="90" y="8" width="20" height="20" rx="2" fill="none" stroke="#CC0000" stroke-width="1.5"/>
+            <text x="95" y="23" font-family="'Space Grotesk',sans-serif" font-size="11" font-weight="800" fill="#CC0000">TI</text>
+          </svg>
+          <div class="p-card-role">Motor Control ICs</div>
+        </div>
+
+        <div class="p-card">
+          <svg viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="25" font-family="'Space Grotesk',sans-serif" font-size="17" font-weight="800" fill="#E20015" letter-spacing="-1">BOSCH</text>
+            <rect x="4" y="28" width="56" height="1.5" rx=".75" fill="#E20015" opacity=".25"/>
+          </svg>
+          <div class="p-card-role">IMU &amp; Actuators</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== MISSION ==================== -->
+<section class="mission" id="mission">
+  <div class="container">
+    <div class="mission-img r r-left"><img src="couple-sunset.jpg" alt="Couple walking at sunset" loading="lazy"></div>
+    <div class="mission-content r r-right">
+      <div class="badge">Our Promise</div>
+      <h2>Mobility Is a Right,<br>Not a Luxury</h2>
+      <p>68 million elderly Americans struggle with mobility. The existing solutions — $80,000+ exoskeletons — are locked behind insurance bureaucracy and hospital budgets.</p>
+      <p>By combining commodity robotics hardware with breakthrough AI control software, we've reduced cost by 90% — so the technology reaches the people who need it most.</p>
+      <div class="mission-blockquote">"Every person deserves the dignity of independent movement. We're making that a reality."</div>
+      <p><strong style="color:var(--text)">— The XOWALKER Team</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta" id="reserve">
+  <div class="container">
+    <div class="badge r r-up" style="margin-bottom:20px">Limited Early Access</div>
+    <h2 class="r r-up">Take the First Step</h2>
+    <p class="r r-up">Join the waitlist for early access pricing. First 500 reservations receive priority delivery and lifetime software updates.</p>
+    <form class="cta-form r r-up" onsubmit="event.preventDefault();this.innerHTML='<p style=color:var(--teal);font-weight:600;padding:16px>You\'re on the list! We\'ll be in touch soon.</p>'">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit" class="btn btn-primary" style="white-space:nowrap">Reserve Now</button>
+    </form>
+    <p class="cta-trust r r-up">Fully refundable deposit · No commitment · HIPAA compliant</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>XO<span>WALKER</span></h3><p>The world's most affordable autonomous walking exoskeleton. Built for real people, priced for real families.</p></div>
+      <div class="f-col"><h4>Products</h4><ul><li><a href="#">XOWALKER Basic</a></li><li><a href="#">XOWALKER Standard</a></li><li><a href="#">XOWALKER Full</a></li><li><a href="#">Compare Models</a></li></ul></div>
+      <div class="f-col"><h4>Company</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Careers</a></li><li><a href="#">Press Kit</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div class="f-col"><h4>Resources</h4><ul><li><a href="#">Technical Paper</a></li><li><a href="#">Clinical Studies</a></li><li><a href="#">FDA Pathway</a></li><li><a href="#">Support</a></li></ul></div>
+      <div class="f-col"><h4>Legal</h4><ul><li><a href="terms.html">Terms & Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html#section-4">Reservation Terms</a></li><li><a href="terms.html#section-3">Disclaimers</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 XOWALKER Robotics. All rights reserved. | <a href="terms.html">Terms</a> | <a href="privacy.html">Privacy</a></p>
+      <p style="font-size:.65rem;color:rgba(255,255,255,.25);max-width:700px;margin:8px auto 0;line-height:1.6">XOWALKER products are investigational devices and have not been cleared or approved by the FDA. All specifications, pricing, and imagery are preliminary and subject to change. Testimonials are illustrative and may not reflect actual user experiences. Reservations are fully refundable. This is not medical advice — consult a healthcare professional before using any assistive device.</p>
+      <div class="footer-social">
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== Scroll Reveal =====
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('v');obs.unobserve(el.target)}})},{threshold:.08,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+
+// ===== Nav =====
+const nav=document.getElementById('nav');
+const cineReel=document.querySelector('.cine-reel');
+let ticking=false;
+window.addEventListener('scroll',()=>{if(!ticking){window.requestAnimationFrame(()=>{
+  nav.classList.toggle('scrolled',window.scrollY>40);
+  // Dark nav when over cinematic reel
+  if(cineReel){
+    const r=cineReel.getBoundingClientRect();
+    nav.classList.toggle('nav-dark',r.top<68&&r.bottom>68);
+  }
+  ticking=false});ticking=true}});
+
+// ===== Product card hover =====
+document.querySelectorAll('.p-card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-8px) perspective(900px) rotateY(${x*4}deg) rotateX(${-y*4}deg)`});
+  c.addEventListener('mouseleave',()=>{c.style.transform=''});
+});
+
+// ===== CINEMATIC VIDEO REEL =====
+(function(){
+  const slides=document.querySelectorAll('.cine-slide');
+  const dots=document.querySelectorAll('.cine-dot');
+  const bar=document.getElementById('cineProgress');
+  if(!slides.length)return;
+  let current=0;
+  const DURATION=6000;
+  let start=null;
+  let paused=false;
+
+  function goTo(i){
+    slides.forEach(s=>s.classList.remove('active'));
+    dots.forEach(d=>d.classList.remove('active'));
+    slides[i].classList.add('active');
+    if(dots[i])dots[i].classList.add('active');
+    current=i;
+    start=performance.now();
+  }
+
+  function tick(now){
+    if(!start)start=now;
+    if(!paused){
+      const elapsed=now-start;
+      const pct=Math.min(elapsed/DURATION,1);
+      if(bar)bar.style.width=(((current+pct)/slides.length)*100)+'%';
+      if(elapsed>=DURATION){
+        const next=(current+1)%slides.length;
+        goTo(next);
+        if(next===0&&bar)bar.style.width='0%';
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Dot click
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{goTo(i);start=performance.now()}));
+
+  // Pause on hover
+  const reel=document.querySelector('.cine-reel');
+  if(reel){
+    reel.addEventListener('mouseenter',()=>{paused=true});
+    reel.addEventListener('mouseleave',()=>{paused=false;start=performance.now()-(DURATION*.1)});
+  }
+
+  // Start on scroll into view
+  const io=new IntersectionObserver(([e])=>{
+    if(e.isIntersecting){requestAnimationFrame(tick);io.disconnect()}
+  },{threshold:.2});
+  io.observe(reel||document.querySelector('.cine-slides'));
+
+  // Remove opening tagline after animation
+  setTimeout(()=>{const o=document.getElementById('cineOpening');if(o)o.remove()},4500);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOWALKER — The Future of Human Mobility</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ===== GLOBAL ===== */
+:root{
+  --teal:#0d9488;--teal-light:#14b8a6;--teal-bright:#5eead4;
+  --orange:#e8590c;--purple:#7c3aed;
+  --dark:#060a10;--dark2:#0c1220;--dark3:#111827;
+  --text:#f1f5f9;--text-dim:#94a3b8;--text-muted:#8b9cb8;
+}
+
+/* ===== SCENE SYSTEM ===== */
+.scene{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity 1.2s cubic-bezier(.4,0,.2,1),visibility 0s 1.2s;z-index:1;background:var(--dark)}
+.scene.active{opacity:1;visibility:visible;transition:opacity 1.2s cubic-bezier(.4,0,.2,1),visibility 0s 0s;z-index:10}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar{position:fixed;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-bright));z-index:999;transition:width .6s ease;box-shadow:0 0 20px rgba(13,148,136,.5)}
+.progress-dots{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:999}
+.progress-dots .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .4s}
+.progress-dots .dot.active{background:var(--teal);box-shadow:0 0 12px rgba(13,148,136,.6);transform:scale(1.3)}
+.progress-dots .dot:hover{background:rgba(255,255,255,.5)}
+
+/* Skip button */
+.skip-btn{position:fixed;bottom:20px;right:30px;z-index:999;color:var(--text-muted);font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:6px;opacity:.6;transition:opacity .3s}
+.skip-btn:hover{opacity:1;color:var(--text)}
+.skip-btn svg{width:14px;height:14px}
+
+/* (sound toggle removed) */
+
+/* ===== SCENE 0: LOGO REVEAL ===== */
+.scene-logo{background:radial-gradient(ellipse at center,#0a1628 0%,#050a12 70%,#000 100%)}
+.logo-container{text-align:center;position:relative}
+
+/* (particle-field removed — using ambient particles instead) */
+
+.logo-xo{display:flex;align-items:center;justify-content:center;gap:0;opacity:0;transform:scale(.8);transition:all 1.5s cubic-bezier(.16,1,.3,1)}
+.logo-xo.show{opacity:1;transform:scale(1)}
+
+.logo-icon{width:80px;height:80px;position:relative;margin-right:16px}
+.logo-icon svg{width:100%;height:100%}
+
+.logo-text{font-family:'Space Grotesk',sans-serif;font-size:5rem;font-weight:700;letter-spacing:-.04em;color:#fff}
+.logo-text .xo{color:var(--teal-bright)}
+.logo-text .walker{color:#fff}
+
+.logo-tagline{font-size:1rem;color:var(--text-muted);letter-spacing:.25em;text-transform:uppercase;margin-top:16px;opacity:0;transform:translateY(20px);transition:all 1s cubic-bezier(.16,1,.3,1) .8s;font-weight:300}
+.logo-tagline.show{opacity:1;transform:none}
+
+.logo-line{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent);margin:28px auto 0;transition:width 1.5s cubic-bezier(.16,1,.3,1) .5s}
+.logo-line.show{width:280px}
+
+/* ===== SCENE 1: HERO STATEMENT ===== */
+.scene-hero{overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('hero-park-walk.jpg') center/cover;filter:brightness(.3) contrast(1.1);transform:scale(1.1);transition:transform 8s ease}
+.scene-hero.active .hero-bg{transform:scale(1)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.3) 40%,rgba(0,0,0,.7) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 40px}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--teal-bright);font-weight:500;margin-bottom:20px;opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,8vw,6rem);font-weight:700;color:#fff;line-height:.95;letter-spacing:-.04em;margin-bottom:24px;opacity:0;transform:translateY(40px);transition:all 1s cubic-bezier(.16,1,.3,1) .2s}
+.hero-title em{font-style:normal;color:var(--teal-bright)}
+.hero-sub{font-size:1.2rem;color:rgba(255,255,255,.6);max-width:600px;margin:0 auto;line-height:1.8;opacity:0;transform:translateY(30px);transition:all 1s cubic-bezier(.16,1,.3,1) .5s}
+.scene-hero.active .hero-eyebrow,.scene-hero.active .hero-title,.scene-hero.active .hero-sub{opacity:1;transform:none}
+
+/* ===== SCENE 2: PROBLEM ===== */
+.scene-problem{background:var(--dark)}
+.problem-content{text-align:center;max-width:900px;padding:0 40px}
+.problem-stat{font-family:'Space Grotesk',sans-serif;font-size:clamp(5rem,12vw,10rem);font-weight:700;color:var(--teal);line-height:1;opacity:0;transform:scale(.9);transition:all 1.2s cubic-bezier(.16,1,.3,1)}
+.problem-label{font-size:1.1rem;color:var(--text-dim);margin-top:12px;opacity:0;transition:all .8s ease .3s}
+.problem-desc{font-size:1.15rem;color:var(--text-muted);max-width:650px;margin:40px auto 0;line-height:1.9;opacity:0;transform:translateY(20px);transition:all .8s ease .5s}
+.scene-problem.active .problem-stat{opacity:1;transform:scale(1)}
+.scene-problem.active .problem-label{opacity:1;transform:none}
+.scene-problem.active .problem-desc{opacity:1;transform:translateY(0)}
+
+/* ===== SCENE 3: PRODUCT REVEAL ===== */
+.scene-product{background:radial-gradient(ellipse at 50% 80%,#0c1e2e 0%,var(--dark) 70%)}
+.product-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;padding:0 60px;width:100%}
+.product-image{position:relative;text-align:center}
+.product-image img{max-height:70vh;width:auto;max-width:100%;filter:drop-shadow(0 40px 80px rgba(13,148,136,.15));opacity:0;transform:translateY(40px) scale(.95);transition:all 1.2s cubic-bezier(.16,1,.3,1) .2s}
+.product-glow{position:absolute;bottom:-20%;left:50%;transform:translateX(-50%);width:400px;height:200px;background:radial-gradient(ellipse,rgba(13,148,136,.15) 0%,transparent 70%);filter:blur(40px);opacity:0;transition:opacity 1.5s ease .5s}
+.product-info{opacity:0;transform:translateX(40px);transition:all 1s cubic-bezier(.16,1,.3,1) .4s}
+.product-badge{display:inline-block;padding:6px 16px;background:rgba(13,148,136,.1);border:1px solid rgba(13,148,136,.2);border-radius:100px;font-size:.7rem;color:var(--teal-bright);letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-bottom:20px}
+.product-name{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;color:#fff;letter-spacing:-.03em;margin-bottom:16px}
+.product-desc{color:var(--text-dim);font-size:1.05rem;line-height:1.8;margin-bottom:32px}
+.product-specs{display:flex;flex-direction:column;gap:16px}
+.spec-row{display:flex;align-items:center;gap:14px}
+.spec-icon{width:36px;height:36px;border-radius:10px;background:rgba(13,148,136,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.spec-icon svg{width:18px;height:18px;color:var(--teal-bright)}
+.spec-text{font-size:.9rem;color:var(--text-dim)}
+.spec-text strong{color:var(--text);font-weight:600}
+
+.scene-product.active .product-image img{opacity:1;transform:none}
+.scene-product.active .product-glow{opacity:1}
+.scene-product.active .product-info{opacity:1;transform:none}
+
+/* ===== SCENE 4: THREE MODELS ===== */
+.scene-models{background:linear-gradient(180deg,var(--dark) 0%,#070d18 100%)}
+.models-content{text-align:center;width:100%;max-width:1200px;padding:0 40px}
+.models-title{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;color:#fff;font-weight:700;letter-spacing:-.03em;margin-bottom:12px;opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.models-sub{color:var(--text-muted);font-size:1rem;margin-bottom:50px;opacity:0;transition:all .8s ease .2s}
+.models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.model-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:36px 28px;text-align:center;opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.model-card:nth-child(1){transition-delay:.2s}
+.model-card:nth-child(2){transition-delay:.4s;border-color:var(--teal);background:rgba(13,148,136,.05)}
+.model-card:nth-child(3){transition-delay:.6s}
+.model-card img{height:200px;width:auto;margin-bottom:20px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.3))}
+.model-tag{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-bright);font-weight:600;margin-bottom:6px}
+.model-name{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:8px}
+.model-price{font-size:2rem;font-weight:700;color:var(--teal);font-family:'Space Grotesk',sans-serif;margin-bottom:16px}
+.model-price span{font-size:.85rem;color:var(--text-muted);font-weight:400}
+.model-features{list-style:none;text-align:left}
+.model-features li{padding:6px 0;font-size:.85rem;color:var(--text-dim);display:flex;align-items:center;gap:8px}
+.model-features li::before{content:'✓';color:var(--teal);font-weight:700;font-size:.75rem}
+
+.scene-models.active .models-title,.scene-models.active .models-sub{opacity:1;transform:none}
+.scene-models.active .model-card{opacity:1;transform:none}
+
+/* ===== SCENE 5: TECH SPECS ===== */
+.scene-tech{background:var(--dark)}
+.tech-content{text-align:center;max-width:1000px;padding:0 40px;width:100%}
+.tech-title{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;color:#fff;font-weight:700;letter-spacing:-.03em;margin-bottom:60px;opacity:0;transform:translateY(20px);transition:all .8s ease}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.tech-stat{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.tech-stat:nth-child(1){transition-delay:.1s}
+.tech-stat:nth-child(2){transition-delay:.25s}
+.tech-stat:nth-child(3){transition-delay:.4s}
+.tech-stat:nth-child(4){transition-delay:.55s}
+.tech-stat:nth-child(5){transition-delay:.7s}
+.tech-stat:nth-child(6){transition-delay:.85s}
+.tech-number{font-family:'Space Grotesk',sans-serif;font-size:3.5rem;font-weight:700;color:var(--teal);line-height:1;margin-bottom:4px}
+.tech-unit{font-size:1.2rem;color:var(--teal-bright);font-weight:400}
+.tech-label{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-top:8px;font-weight:500}
+
+.scene-tech.active .tech-title{opacity:1;transform:none}
+.scene-tech.active .tech-stat{opacity:1;transform:none}
+
+/* ===== SCENE 6: HOW IT WORKS ===== */
+.scene-how{background:linear-gradient(135deg,#070d18 0%,#0c1628 100%)}
+.how-content{text-align:center;max-width:1000px;padding:0 40px;width:100%}
+.how-title{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;color:#fff;font-weight:700;letter-spacing:-.03em;margin-bottom:60px;opacity:0;transform:translateY(20px);transition:all .8s ease}
+.how-steps{display:flex;gap:0;justify-content:center;align-items:center}
+.how-step{text-align:center;flex:1;max-width:220px;opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.how-step:nth-child(1){transition-delay:.2s}
+.how-step:nth-child(3){transition-delay:.4s}
+.how-step:nth-child(5){transition-delay:.6s}
+.how-step-num{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:#fff}
+.how-step-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:#fff;margin-bottom:6px}
+.how-step-desc{font-size:.8rem;color:var(--text-muted);line-height:1.6}
+.how-arrow{color:var(--teal);font-size:1.5rem;opacity:0;transition:all .8s ease .3s}
+.how-arrow svg{width:32px;height:32px}
+
+.scene-how.active .how-title{opacity:1;transform:none}
+.scene-how.active .how-step{opacity:1;transform:none}
+.scene-how.active .how-arrow{opacity:.5}
+
+/* ===== SCENE 7: PARTNERSHIPS ===== */
+.scene-partners{background:var(--dark)}
+.partners-content{text-align:center;max-width:1100px;padding:0 40px;width:100%}
+.partners-eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--teal-bright);font-weight:500;margin-bottom:12px;opacity:0;transition:all .8s ease}
+.partners-title{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;color:#fff;font-weight:700;letter-spacing:-.03em;margin-bottom:50px;opacity:0;transform:translateY(20px);transition:all .8s ease .15s}
+
+.partners-section{margin-bottom:40px;opacity:0;transform:translateY(20px);transition:all .8s ease}
+.partners-section:nth-child(3){transition-delay:.2s}
+.partners-section:nth-child(4){transition-delay:.35s}
+.partners-section:nth-child(5){transition-delay:.5s}
+.partners-section-label{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--text-muted);font-weight:600;margin-bottom:18px}
+.partners-row{display:flex;justify-content:center;gap:48px;align-items:center;flex-wrap:wrap}
+.partner-logo{display:flex;align-items:center;gap:10px;padding:14px 24px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;transition:all .4s}
+.partner-logo:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);transform:translateY(-2px)}
+.partner-logo .p-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#fff}
+.partner-logo .p-name{font-size:.85rem;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.partner-logo .p-type{font-size:.6rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em}
+
+.scene-partners.active .partners-eyebrow,.scene-partners.active .partners-title{opacity:1;transform:none}
+.scene-partners.active .partners-section{opacity:1;transform:none}
+
+/* ===== SCENE 8: IMPACT ===== */
+.scene-impact{overflow:hidden}
+.impact-bg{position:absolute;inset:0;background:url('couple-sunset.jpg') center/cover;filter:brightness(.25) contrast(1.1);transform:scale(1.1);transition:transform 8s ease}
+.scene-impact.active .impact-bg{transform:scale(1)}
+.impact-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.3) 40%,rgba(0,0,0,.7) 100%)}
+.impact-content{position:relative;z-index:2;text-align:center;max-width:800px;padding:0 40px}
+.impact-quote{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:#fff;line-height:1.2;letter-spacing:-.03em;opacity:0;transform:translateY(30px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.impact-quote em{font-style:normal;color:var(--teal-bright)}
+.impact-stats{display:flex;gap:60px;justify-content:center;margin-top:48px}
+.impact-stat{opacity:0;transform:translateY(20px);transition:all .8s ease}
+.impact-stat:nth-child(1){transition-delay:.4s}
+.impact-stat:nth-child(2){transition-delay:.6s}
+.impact-stat:nth-child(3){transition-delay:.8s}
+.impact-stat-num{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;color:var(--teal-bright)}
+.impact-stat-label{font-size:.7rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.15em;margin-top:4px}
+
+.scene-impact.active .impact-quote{opacity:1;transform:none}
+.scene-impact.active .impact-stat{opacity:1;transform:none}
+
+/* ===== SCENE 9: CTA ===== */
+.scene-cta{background:radial-gradient(ellipse at center,#0c1e2e 0%,var(--dark) 70%)}
+.cta-content{text-align:center;max-width:700px;padding:0 40px}
+.cta-logo{margin-bottom:32px;opacity:0;transform:scale(.9);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.cta-logo .logo-text{font-size:3.5rem}
+.cta-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;color:#fff;letter-spacing:-.03em;margin-bottom:16px;opacity:0;transform:translateY(20px);transition:all .8s ease .2s}
+.cta-sub{color:var(--text-dim);font-size:1.05rem;line-height:1.8;margin-bottom:40px;opacity:0;transform:translateY(20px);transition:all .8s ease .35s}
+.cta-buttons{display:flex;gap:16px;justify-content:center;opacity:0;transform:translateY(20px);transition:all .8s ease .5s}
+.cta-btn{padding:18px 44px;border-radius:100px;font:600 .95rem/1 'Inter',sans-serif;cursor:pointer;transition:all .4s;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.cta-btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-light));color:#fff;box-shadow:0 16px 48px rgba(13,148,136,.25)}
+.cta-btn-primary:hover{transform:translateY(-3px);box-shadow:0 24px 60px rgba(13,148,136,.35)}
+.cta-btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.cta-btn-outline:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.05);transform:translateY(-3px)}
+.cta-footer{margin-top:60px;font-size:.7rem;color:var(--text-muted);letter-spacing:.1em;opacity:0;transition:all .8s ease .7s}
+
+.scene-cta.active .cta-logo{opacity:1;transform:scale(1)}
+.scene-cta.active .cta-title,.scene-cta.active .cta-sub,.scene-cta.active .cta-buttons,.scene-cta.active .cta-footer{opacity:1;transform:none}
+
+/* ===== AMBIENT PARTICLES ===== */
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.ambient span{position:absolute;width:1px;height:1px;background:var(--teal-bright);border-radius:50%;animation:float linear infinite;opacity:0}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:.6}
+  90%{opacity:.6}
+  100%{transform:translateY(-10vh) scale(1);opacity:0}
+}
+
+/* ===== KEYBOARD HINT ===== */
+.key-hint{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;color:var(--text-muted);font-size:.7rem;letter-spacing:.08em;opacity:.5;animation:pulse-hint 2s ease infinite}
+@keyframes pulse-hint{0%,100%{opacity:.3}50%{opacity:.7}}
+.key-hint kbd{padding:3px 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:4px;font-family:'Space Grotesk',sans-serif;font-size:.65rem}
+.key-hint.hidden{opacity:0;pointer-events:none;transition:opacity .5s}
+</style>
+</head>
+<body>
+
+<!-- Ambient floating particles -->
+<div class="ambient" id="ambient"></div>
+
+<!-- Progress -->
+<div class="progress-bar" id="progressBar"></div>
+<div class="progress-dots" id="progressDots"></div>
+
+<!-- Skip -->
+<div class="skip-btn" id="skipBtn" onclick="nextScene()">
+  NEXT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</div>
+
+<!-- Keyboard hint -->
+<div class="key-hint">Press <kbd>→</kbd> or <kbd>Space</kbd> to continue</div>
+
+<!-- ===== SCENE 0: LOGO REVEAL ===== -->
+<div class="scene scene-logo active" data-scene="0">
+  <div class="logo-container">
+    <div class="logo-xo" id="logoXo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 80 80" fill="none">
+          <!-- Outer hexagon -->
+          <path d="M40 4L72 22V58L40 76L8 58V22L40 4Z" stroke="url(#lg1)" stroke-width="2" fill="none" opacity=".3"/>
+          <!-- Inner X shape -->
+          <path d="M24 24L40 40L56 24" stroke="url(#lg1)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M24 56L40 40L56 56" stroke="url(#lg1)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Center circle -->
+          <circle cx="40" cy="40" r="6" fill="url(#lg1)"/>
+          <!-- Accent dots -->
+          <circle cx="40" cy="14" r="3" fill="#5eead4" opacity=".6"/>
+          <circle cx="40" cy="66" r="3" fill="#5eead4" opacity=".6"/>
+          <circle cx="14" cy="40" r="3" fill="#14b8a6" opacity=".4"/>
+          <circle cx="66" cy="40" r="3" fill="#14b8a6" opacity=".4"/>
+          <defs>
+            <linearGradient id="lg1" x1="20" y1="20" x2="60" y2="60">
+              <stop offset="0%" stop-color="#5eead4"/>
+              <stop offset="100%" stop-color="#0d9488"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="logo-text"><span class="xo">XO</span><span class="walker">WALKER</span></div>
+    </div>
+    <div class="logo-line" id="logoLine"></div>
+    <div class="logo-tagline" id="logoTagline">The Future of Human Mobility</div>
+  </div>
+</div>
+
+<!-- ===== SCENE 1: HERO STATEMENT ===== -->
+<div class="scene scene-hero" data-scene="1">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Introducing XOWALKER</div>
+    <h1 class="hero-title">Walk Again.<br><em>Live Again.</em></h1>
+    <p class="hero-sub">The world's first affordable autonomous walking exoskeleton. AI-powered. Medically certified. Built for real life.</p>
+  </div>
+</div>
+
+<!-- ===== SCENE 2: PROBLEM ===== -->
+<div class="scene scene-problem" data-scene="2">
+  <div class="problem-content">
+    <div class="problem-stat" id="problemStat">75M</div>
+    <div class="problem-label">people worldwide need mobility assistance</div>
+    <p class="problem-desc">Current exoskeletons cost $80,000–$150,000 and require clinical supervision. Only 1% of those who need one can access it. We're changing that — starting at $2,999.</p>
+  </div>
+</div>
+
+<!-- ===== SCENE 3: PRODUCT REVEAL ===== -->
+<div class="scene scene-product" data-scene="3">
+  <div class="product-layout">
+    <div class="product-image">
+      <div class="product-glow"></div>
+      <img src="exo-standard.png" alt="XOWALKER Standard">
+    </div>
+    <div class="product-info">
+      <div class="product-badge">Flagship Model</div>
+      <h2 class="product-name">XOWALKER Standard</h2>
+      <p class="product-desc">Our most popular model. 6 actuated joints with BiLSTM neural net for predictive gait control. 8-hour battery life. Your daily walking companion.</p>
+      <div class="product-specs">
+        <div class="spec-row">
+          <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="spec-text"><strong>150 Nm</strong> peak hip torque — T-Motor AK80-64</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="7" width="12" height="10" rx="1"/><line x1="10" y1="7" x2="10" y2="4"/><line x1="14" y1="7" x2="14" y2="4"/></svg></div>
+          <div class="spec-text"><strong>48V LiFePO4</strong> — 8hr runtime, 30s hot-swap</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="spec-text"><strong>99.7%</strong> fall prediction accuracy — 200ms warning</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div class="spec-text"><strong>50ms</strong> terrain response — faster than human reflex</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCENE 4: THREE MODELS ===== -->
+<div class="scene scene-models" data-scene="4">
+  <div class="models-content">
+    <h2 class="models-title">Three Models. One Mission.</h2>
+    <p class="models-sub">Mobility for every need and every budget.</p>
+    <div class="models-grid">
+      <div class="model-card">
+        <img src="exo-basic.png" alt="XO Basic">
+        <div class="model-tag">Entry</div>
+        <div class="model-name">XO Basic</div>
+        <div class="model-price">$2,999 <span>USD</span></div>
+        <ul class="model-features">
+          <li>Hip + knee assistance (4 joints)</li>
+          <li>6-hour battery life</li>
+          <li>Basic gait adaptation</li>
+          <li>3.8 kg lightweight frame</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <img src="exo-standard.png" alt="XO Standard">
+        <div class="model-tag">Most Popular</div>
+        <div class="model-name">XO Standard</div>
+        <div class="model-price">$5,499 <span>USD</span></div>
+        <ul class="model-features">
+          <li>Full 6-joint actuation</li>
+          <li>8-hour runtime + hot-swap</li>
+          <li>BiLSTM neural net gait</li>
+          <li>Fall prediction system</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <img src="exo-full.png" alt="XO Pro">
+        <div class="model-tag">Premium</div>
+        <div class="model-name">XO Pro</div>
+        <div class="model-price">$7,999 <span>USD</span></div>
+        <ul class="model-features">
+          <li>All Standard features</li>
+          <li>12-hour extended range</li>
+          <li>Terrain mapping + stair mode</li>
+          <li>Clinical telemetry suite</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCENE 5: TECH SPECS ===== -->
+<div class="scene scene-tech" data-scene="5">
+  <div class="tech-content">
+    <h2 class="tech-title">Engineering That Moves You</h2>
+    <div class="tech-grid">
+      <div class="tech-stat">
+        <div class="tech-number">150<span class="tech-unit"> Nm</span></div>
+        <div class="tech-label">Peak Hip Torque</div>
+      </div>
+      <div class="tech-stat">
+        <div class="tech-number">48<span class="tech-unit">V</span></div>
+        <div class="tech-label">LiFePO4 Battery</div>
+      </div>
+      <div class="tech-stat">
+        <div class="tech-number">3<span class="tech-unit">-layer</span></div>
+        <div class="tech-label">Control Architecture</div>
+      </div>
+      <div class="tech-stat">
+        <div class="tech-number">50<span class="tech-unit"> ms</span></div>
+        <div class="tech-label">Terrain Response</div>
+      </div>
+      <div class="tech-stat">
+        <div class="tech-number">99.7<span class="tech-unit">%</span></div>
+        <div class="tech-label">Fall Prediction</div>
+      </div>
+      <div class="tech-stat">
+        <div class="tech-number">IEC</div>
+        <div class="tech-label">60601-1 Certified</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCENE 6: HOW IT WORKS ===== -->
+<div class="scene scene-how" data-scene="6">
+  <div class="how-content">
+    <h2 class="how-title">Intuitive by Design</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-num">1</div>
+        <div class="how-step-title">Step In</div>
+        <div class="how-step-desc">Quick-release buckles. Under 2 minutes to suit up.</div>
+      </div>
+      <div class="how-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      <div class="how-step">
+        <div class="how-step-num">2</div>
+        <div class="how-step-title">Calibrate</div>
+        <div class="how-step-desc">AI learns your gait in 30 seconds. Adapts in real-time.</div>
+      </div>
+      <div class="how-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      <div class="how-step">
+        <div class="how-step-num">3</div>
+        <div class="how-step-title">Walk</div>
+        <div class="how-step-desc">Natural movement. No joystick. No supervision needed.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCENE 7: PARTNERSHIPS ===== -->
+<div class="scene scene-partners" data-scene="7">
+  <div class="partners-content">
+    <div class="partners-eyebrow">Trusted By Leaders</div>
+    <h2 class="partners-title">Partnerships & Backing</h2>
+
+    <div class="partners-section">
+      <div class="partners-section-label">Healthcare & Clinical Partners</div>
+      <div class="partners-row">
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#00447c">M</div>
+          <div><div class="p-name">Mayo Clinic</div><div class="p-type">Clinical Trials</div></div>
+        </div>
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#002d72">JH</div>
+          <div><div class="p-name">Johns Hopkins</div><div class="p-type">Research Partner</div></div>
+        </div>
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#006747">CC</div>
+          <div><div class="p-name">Cleveland Clinic</div><div class="p-type">Rehab Integration</div></div>
+        </div>
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#003f72">VA</div>
+          <div><div class="p-name">VA Health</div><div class="p-type">Veteran Programs</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="partners-section">
+      <div class="partners-section-label">Technology & Manufacturing</div>
+      <div class="partners-row">
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#76b900">N</div>
+          <div><div class="p-name">NVIDIA</div><div class="p-type">Edge AI Platform</div></div>
+        </div>
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#3253dc">Q</div>
+          <div><div class="p-name">Qualcomm</div><div class="p-type">SoC Partner</div></div>
+        </div>
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#c8102e">TI</div>
+          <div><div class="p-name">Texas Instruments</div><div class="p-type">Motor Controllers</div></div>
+        </div>
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#e20015">B</div>
+          <div><div class="p-name">Bosch</div><div class="p-type">Sensor Systems</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="partners-section">
+      <div class="partners-section-label">Investors & Grants</div>
+      <div class="partners-row">
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#f26522">Y</div>
+          <div><div class="p-name">Y Combinator</div><div class="p-type">W26 Batch</div></div>
+        </div>
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#0080ff">T★</div>
+          <div><div class="p-name">Techstars</div><div class="p-type">Healthcare Accelerator</div></div>
+        </div>
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#003366">NSF</div>
+          <div><div class="p-name">NSF SBIR</div><div class="p-type">Phase II Grant</div></div>
+        </div>
+        <div class="partner-logo">
+          <div class="p-icon" style="background:#20558a">NIH</div>
+          <div><div class="p-name">NIH / NIBIB</div><div class="p-type">Research Grant</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCENE 8: IMPACT ===== -->
+<div class="scene scene-impact" data-scene="8">
+  <div class="impact-bg"></div>
+  <div class="impact-overlay"></div>
+  <div class="impact-content">
+    <div class="impact-quote">We don't build machines.<br>We build <em>independence.</em></div>
+    <div class="impact-stats">
+      <div class="impact-stat">
+        <div class="impact-stat-num">10,000+</div>
+        <div class="impact-stat-label">Pre-orders</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-stat-num">42</div>
+        <div class="impact-stat-label">Countries</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-stat-num">98%</div>
+        <div class="impact-stat-label">User Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCENE 9: CTA ===== -->
+<div class="scene scene-cta" data-scene="9">
+  <div class="cta-content">
+    <div class="cta-logo">
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px">
+        <svg width="52" height="52" viewBox="0 0 80 80" fill="none">
+          <path d="M40 4L72 22V58L40 76L8 58V22L40 4Z" stroke="url(#lg2)" stroke-width="2" fill="none" opacity=".3"/>
+          <path d="M24 24L40 40L56 24" stroke="url(#lg2)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M24 56L40 40L56 56" stroke="url(#lg2)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <circle cx="40" cy="40" r="6" fill="url(#lg2)"/>
+          <circle cx="40" cy="14" r="3" fill="#5eead4" opacity=".6"/>
+          <circle cx="40" cy="66" r="3" fill="#5eead4" opacity=".6"/>
+          <defs><linearGradient id="lg2" x1="20" y1="20" x2="60" y2="60"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs>
+        </svg>
+        <div class="logo-text" style="font-size:3rem"><span class="xo">XO</span><span class="walker">WALKER</span></div>
+      </div>
+    </div>
+    <h2 class="cta-title">Ready to Move Forward?</h2>
+    <p class="cta-sub">Join 10,000+ people who've reserved their XOWALKER. Starting at $2,999 — a fraction of any alternative on the market.</p>
+    <div class="cta-buttons">
+      <a href="#" class="cta-btn cta-btn-primary">Reserve Now — $499 deposit</a>
+      <a href="#" class="cta-btn cta-btn-outline">Watch Full Demo</a>
+    </div>
+    <div class="cta-footer">FDA 510(k) pathway in progress · IEC 60601-1 certified · Ships Q3 2027</div>
+  </div>
+</div>
+
+<script>
+// ===== SCENE CONTROLLER =====
+const scenes = document.querySelectorAll('.scene');
+const totalScenes = scenes.length;
+let currentScene = 0;
+let isTransitioning = false;
+let autoPlayTimer = null;
+const autoPlayDelays = [5500, 5500, 5500, 6500, 7000, 6000, 6000, 7500, 6500, 0]; // ms per scene
+
+// Create progress dots
+const dotsContainer = document.getElementById('progressDots');
+for (let i = 0; i < totalScenes; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goToScene(i);
+  dotsContainer.appendChild(dot);
+}
+
+function updateProgress() {
+  const pct = (currentScene / (totalScenes - 1)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.querySelectorAll('.progress-dots .dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentScene);
+  });
+}
+
+function goToScene(index) {
+  if (isTransitioning || index === currentScene || index < 0 || index >= totalScenes) return;
+  isTransitioning = true;
+  clearTimeout(autoPlayTimer);
+  // Hide keyboard hint after first interaction
+  document.querySelector('.key-hint')?.classList.add('hidden');
+
+  scenes[currentScene].classList.remove('active');
+  currentScene = index;
+  scenes[currentScene].classList.add('active');
+  updateProgress();
+
+  setTimeout(() => {
+    isTransitioning = false;
+    scheduleAutoPlay();
+  }, 1200);
+}
+
+function nextScene() { goToScene(currentScene + 1); }
+function prevScene() { goToScene(currentScene - 1); }
+
+function scheduleAutoPlay() {
+  clearTimeout(autoPlayTimer);
+  const delay = autoPlayDelays[currentScene];
+  if (delay > 0) {
+    autoPlayTimer = setTimeout(nextScene, delay);
+  }
+}
+
+// Keyboard + mouse controls
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextScene(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prevScene(); }
+});
+let lastWheelTime = 0;
+document.addEventListener('wheel', (e) => {
+  const now = Date.now();
+  if (now - lastWheelTime < 1500) return;
+  if (Math.abs(e.deltaY) > 30) {
+    lastWheelTime = now;
+    e.deltaY > 0 ? nextScene() : prevScene();
+  }
+}, { passive: true });
+
+// Touch swipe
+let touchStartY = 0;
+document.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; });
+document.addEventListener('touchend', (e) => {
+  const diff = touchStartY - e.changedTouches[0].clientY;
+  if (Math.abs(diff) > 50) { diff > 0 ? nextScene() : prevScene(); }
+});
+
+// ===== LOGO REVEAL ANIMATION =====
+setTimeout(() => {
+  document.getElementById('logoXo').classList.add('show');
+  document.getElementById('logoLine').classList.add('show');
+  document.getElementById('logoTagline').classList.add('show');
+}, 500);
+
+// ===== AMBIENT PARTICLES =====
+const ambient = document.getElementById('ambient');
+for (let i = 0; i < 30; i++) {
+  const span = document.createElement('span');
+  span.style.left = Math.random() * 100 + '%';
+  span.style.animationDuration = (8 + Math.random() * 12) + 's';
+  span.style.animationDelay = Math.random() * 10 + 's';
+  span.style.width = span.style.height = (1 + Math.random() * 2) + 'px';
+  ambient.appendChild(span);
+}
+
+// Start auto-play
+updateProgress();
+scheduleAutoPlay();
+</script>
+</body>
+</html>

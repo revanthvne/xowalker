@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOWALKER Standard — XOWALKER</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fdfbf7;--bg2:#f8f5ef;--bg3:#f1ece4;--bg-card:#fff;
+  --text:#1a1715;--text-2:#3d3830;--text-3:#6b635a;--text-4:#9c948a;--text-5:#bfb8ae;
+  --teal:#0d9488;--teal-light:#14b8a6;--teal-bg:rgba(13,148,136,.06);--teal-border:rgba(13,148,136,.15);
+  --accent:#e8590c;
+  --radius:20px;--radius-sm:14px;--radius-xs:8px;
+  --shadow-sm:0 1px 3px rgba(26,23,21,.06);
+  --shadow:0 4px 16px rgba(26,23,21,.06),0 2px 6px rgba(26,23,21,.04);
+  --shadow-lg:0 20px 60px rgba(26,23,21,.08),0 8px 24px rgba(26,23,21,.05);
+  --shadow-xl:0 32px 80px rgba(26,23,21,.1),0 12px 32px rgba(26,23,21,.06);
+  --ease:cubic-bezier(.16,1,.3,1);--ease-out:cubic-bezier(0,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;line-height:1.15;letter-spacing:-.03em}
+p{color:var(--text-3);line-height:1.8}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:8px 18px;border-radius:100px;border:1px solid var(--teal-border);color:var(--teal);background:var(--teal-bg)}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal)}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 clamp(20px,4vw,48px);height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,251,247,.85);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border-bottom:1px solid rgba(0,0,0,.04);transition:all .4s var(--ease)}
+nav.scrolled{background:rgba(253,251,247,.95);box-shadow:var(--shadow-sm)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
+.logo-mark{width:32px;height:32px}
+.logo-mark svg{width:32px;height:32px}
+.logo span{color:var(--teal)}
+.back-link{display:flex;align-items:center;gap:8px;color:var(--text-4);font-size:.82rem;font-weight:500;transition:color .3s}
+.back-link:hover{color:var(--text)}
+.back-link svg{transition:transform .3s}.back-link:hover svg{transform:translateX(-3px)}
+.nav-cta{padding:10px 26px;background:var(--teal);color:#fff;border:none;border-radius:100px;font:600 .82rem/1 'Inter',sans-serif;cursor:pointer;transition:all .3s;display:inline-block}
+.nav-cta:hover{background:var(--teal-light);transform:translateY(-1px);box-shadow:0 8px 24px rgba(13,148,136,.2)}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fade-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.r{opacity:0;transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.r.v{opacity:1;transform:none}
+.r-up{transform:translateY(28px)}.r-left{transform:translateX(-28px)}.r-right{transform:translateX(28px)}
+
+/* ===== HERO ===== */
+.pd-hero{padding:120px 0 80px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.pd-hero .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.pd-hero-content{animation:fade-up .8s var(--ease) both}
+.pd-hero-badge{display:inline-flex;padding:6px 16px;border-radius:100px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--accent);margin-bottom:16px}
+.pd-hero h1{font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:12px}
+.pd-hero .tagline{font-size:1.15rem;color:var(--accent);font-weight:500;margin-bottom:20px}
+.pd-hero .desc{font-size:1.05rem;max-width:500px;margin-bottom:32px}
+.pd-hero .price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:32px}
+.pd-hero .price{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;color:var(--accent)}
+.pd-hero .orig{font-size:1.2rem;color:var(--text-5);text-decoration:line-through}
+.pd-hero .price-note{font-size:.8rem;color:var(--text-4);margin-left:4px}
+.pd-hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:100px;font:600 .9rem/1 'Inter',sans-serif;cursor:pointer;transition:all .4s var(--ease);border:none}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-light);transform:translateY(-2px);box-shadow:0 16px 48px rgba(13,148,136,.2)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn-soft{background:var(--bg3);color:var(--text-2);border:1px solid rgba(0,0,0,.06)}
+.btn-soft:hover{background:#e8e2d8;transform:translateY(-2px)}
+
+/* Hero visual / product image */
+.pd-hero-visual{position:relative;animation:fade-up 1s var(--ease) .15s both}
+
+
+
+/* Hero floating animation */
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.pd-img-wrap{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(145deg,var(--bg3) 0%,var(--bg2) 100%);aspect-ratio:3/4;box-shadow:var(--shadow-xl);animation:heroFloat 4s ease-in-out infinite}
+.pd-img-wrap::after{content:'';position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 60px rgba(13,148,136,.08);pointer-events:none}
+.pd-img-wrap img{width:100%;height:100%;object-fit:contain;padding:20px}
+
+/* ===== EXPLODED VIEW — CINEMATIC ASSEMBLY ===== */
+.explode-section{padding:100px 0 120px;background:#050505;overflow:hidden;position:relative}
+.explode-section::before{content:'';position:absolute;top:50%;left:50%;width:800px;height:800px;background:radial-gradient(circle,rgba(13,148,136,.06) 0%,transparent 60%);transform:translate(-50%,-50%);pointer-events:none}
+.explode-section .container{text-align:center;position:relative;z-index:2}
+.explode-section .badge{border-color:rgba(20,184,166,.25);background:rgba(20,184,166,.08)}
+.explode-section h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:8px;color:#fff}
+.explode-section > .container > p.section-desc{max-width:540px;margin:0 auto 60px;font-size:1rem;color:rgba(255,255,255,.35)}
+
+/* Assembly stage */
+.assembly-stage{position:relative;width:340px;height:520px;margin:0 auto 40px;perspective:1200px}
+@media(min-width:600px){.assembly-stage{width:400px;height:600px}}
+
+/* Each slice: same image, different clip-path */
+.assembly-piece{position:absolute;top:0;left:0;width:100%;height:100%;background-size:contain;background-repeat:no-repeat;background-position:center;will-change:transform,opacity,filter;transition:none;opacity:0.85;filter:brightness(1.15) blur(2px) drop-shadow(0 0 20px rgba(13,148,136,.3))}
+
+/* Scattered state — each piece at its custom offset (set via inline style) */
+.assembly-piece{transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(1.08)}
+
+/* Assembling — staggered transition to origin */
+.assembly-stage.assembling .assembly-piece{transform:translate(0,0) rotate(0deg) scale(1);opacity:1;filter:brightness(1) blur(0px) drop-shadow(0 0 8px rgba(13,148,136,.15));transition:transform 1.1s cubic-bezier(.22,.68,.36,1.12),opacity .6s ease,filter .8s ease}
+
+/* Assembled — locked in place with glow pulse */
+.assembly-stage.assembled .assembly-piece{transform:none;opacity:1;filter:brightness(1) blur(0px) drop-shadow(0 0 0 transparent);transition:filter .5s ease}
+
+/* Glow flash on completion */
+.assembly-flash{position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.5) 0%,rgba(20,184,166,0) 70%);transform:translate(-50%,-50%);pointer-events:none;opacity:0;z-index:20}
+.assembly-stage.assembled .assembly-flash{animation:flashBurst .9s ease-out forwards}
+@keyframes flashBurst{0%{width:0;height:0;opacity:1}60%{width:600px;height:600px;opacity:.5}100%{width:800px;height:800px;opacity:0}}
+
+/* Outer ring pulse */
+.assembly-ring{position:absolute;top:50%;left:50%;width:320px;height:320px;border-radius:50%;border:1.5px solid rgba(20,184,166,0);transform:translate(-50%,-50%);pointer-events:none;z-index:15;opacity:0}
+.assembly-stage.assembled .assembly-ring{animation:ringPulse 1.5s ease-out .3s forwards}
+@keyframes ringPulse{0%{border-color:rgba(20,184,166,.5);opacity:1;width:200px;height:200px}100%{border-color:rgba(20,184,166,0);opacity:0;width:500px;height:500px}}
+
+/* Speed line particles */
+.assembly-particle{position:absolute;width:2px;border-radius:1px;background:linear-gradient(180deg,rgba(20,184,166,.6),transparent);pointer-events:none;opacity:0;z-index:8}
+.assembly-stage.assembling .assembly-particle{animation:particleFly .7s ease-out forwards}
+@keyframes particleFly{0%{opacity:0;transform:translateY(var(--py,0)) translateX(var(--px,0)) scaleY(0)}30%{opacity:1;transform:translateY(calc(var(--py,0) * .4)) translateX(calc(var(--px,0) * .4)) scaleY(1.5)}100%{opacity:0;transform:translateY(0) translateX(0) scaleY(0)}}
+
+/* Counter text */
+.assembly-counter{font-family:'Space Grotesk',sans-serif;font-size:clamp(.85rem,1.5vw,1rem);color:rgba(255,255,255,.5);letter-spacing:.08em;margin-top:16px;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.assembly-counter.show{opacity:1;transform:none}
+.assembly-counter strong{color:var(--teal-light,#14b8a6);font-weight:700}
+
+/* Replay button */
+.assembly-replay{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:100px;color:rgba(255,255,255,.5);font:500 .78rem/1 'Inter',sans-serif;cursor:pointer;transition:all .3s;opacity:0;transform:translateY(8px)}
+.assembly-replay.show{opacity:1;transform:none}
+.assembly-replay:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(20,184,166,.3)}
+.assembly-replay svg{width:14px;height:14px}
+
+/* Responsive */
+@media(max-width:600px){
+  .assembly-stage{width:280px;height:420px}
+  .assembly-piece{--tx:calc(var(--tx) * .5)!important;--ty:calc(var(--ty) * .5)!important}
+}
+
+/* ===== WHO SECTION ===== */
+.who-section{padding:100px 0;background:var(--bg)}
+.who-section .container{text-align:center}
+.who-section h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:8px}
+.who-section > .container > p{max-width:560px;margin:0 auto 48px;font-size:1.05rem}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;text-align:left}
+.who-card{background:var(--bg-card);border-radius:var(--radius);padding:32px;border:1px solid rgba(0,0,0,.05);transition:all .4s var(--ease)}
+.who-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(0,0,0,.08)}
+.who-num{font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:12px;opacity:.6}
+.who-card h4{font-size:1.1rem;margin-bottom:8px}
+.who-card p{font-size:.9rem;line-height:1.7}
+
+/* ===== SPECS ===== */
+.specs-section{padding:100px 0;background:var(--bg2)}
+.specs-section .container{text-align:center}
+.specs-section h2{margin-bottom:8px}
+.specs-section > .container > p{max-width:560px;margin:0 auto 48px;font-size:1.05rem}
+.specs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;text-align:left}
+.spec-group{background:var(--bg-card);border-radius:var(--radius);padding:28px;border:1px solid rgba(0,0,0,.05)}
+.spec-group h4{font-size:.95rem;color:var(--accent);margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--accent);display:inline-block}
+.spec-group table{width:100%;border-collapse:collapse}
+.spec-group tr{border-bottom:1px solid rgba(0,0,0,.04)}
+.spec-group tr:last-child{border-bottom:none}
+.spec-label{padding:10px 0;font-size:.82rem;font-weight:600;color:var(--text-2);width:40%}
+.spec-val{padding:10px 0;font-size:.82rem;color:var(--text-3)}
+
+/* ===== RESERVE ===== */
+.reserve-section{padding:100px 0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.reserve-section .container{max-width:800px;text-align:center}
+.reserve-section h2{margin-bottom:8px}
+.reserve-section > .container > p.sub{max-width:560px;margin:0 auto 48px;font-size:1.05rem;color:var(--text-3)}
+.reserve-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+.reserve-card{background:var(--bg-card);border-radius:var(--radius);padding:36px 28px;border:1px solid rgba(0,0,0,.05);text-align:center;transition:all .4s var(--ease)}
+.reserve-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.reserve-card h3{font-size:1.2rem;margin-bottom:6px}
+.reserve-card .rc-desc{font-size:.88rem;color:var(--text-4);margin-bottom:24px}
+.reserve-card .rc-price{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:4px}
+.reserve-card .rc-note{font-size:.75rem;color:var(--text-5);margin-bottom:24px}
+
+/* Email form */
+.email-form{display:flex;flex-direction:column;gap:12px}
+.email-form input{padding:14px 18px;border:1.5px solid rgba(0,0,0,.08);border-radius:12px;font:400 .9rem/1.4 'Inter',sans-serif;background:var(--bg);transition:border-color .3s;outline:none;width:100%}
+.email-form input:focus{border-color:var(--teal)}
+.email-form .btn{justify-content:center;width:100%}
+.form-success{color:var(--teal);font-weight:600;padding:16px;font-size:.95rem}
+
+.trust-badges{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--text-4)}
+.trust-item svg{width:18px;height:18px;color:var(--teal)}
+
+/* ===== PRODUCT NAV ===== */
+.product-nav{padding:60px 0;background:var(--bg3);border-top:1px solid rgba(0,0,0,.04)}
+.product-nav .container{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.pn-link{display:flex;align-items:center;gap:12px;padding:20px 28px;background:var(--bg-card);border-radius:var(--radius-sm);border:1px solid rgba(0,0,0,.05);transition:all .3s var(--ease);min-width:200px}
+.pn-link:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pn-arrow{font-size:1.4rem;color:var(--text-5)}
+.pn-label{display:block;font-size:.7rem;color:var(--text-5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.pn-name{display:block;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;color:var(--text)}
+.pn-next{text-align:right;margin-left:auto}
+
+/* ===== FOOTER ===== */
+footer{padding:60px 0 32px;background:var(--text);color:rgba(255,255,255,.4)}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+footer .logo-f{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:#fff}
+footer .logo-f span{color:var(--teal)}
+footer p{font-size:.8rem}
+footer a{color:rgba(255,255,255,.6);transition:color .3s}.footer a:hover{color:#fff}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .pd-hero .container{grid-template-columns:1fr;gap:40px}
+  .pd-hero-visual{order:-1}
+
+  .reserve-cards{grid-template-columns:1fr}
+  .product-nav .container{flex-direction:column}
+  .pn-link{width:100%;justify-content:center}
+  .specs-grid{grid-template-columns:1fr}
+  .who-grid{grid-template-columns:1fr}
+}
+
+/* ============ CINEMATIC VIDEO REEL ============ */
+.cine-reel{position:relative;background:#0f0d0a;overflow:hidden}
+
+/* Letterbox bars */
+.cine-letterbox{position:absolute;left:0;right:0;height:clamp(24px,4vh,48px);background:#000;z-index:22;pointer-events:none}
+.cine-letterbox-top{top:0}
+.cine-letterbox-bottom{bottom:0}
+
+/* Film grain overlay */
+.cine-grain{position:absolute;inset:0;z-index:25;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);
+  mix-blend-mode:overlay;animation:grainShift 8s steps(4) infinite}
+@keyframes grainShift{0%{transform:translate(0,0)}25%{transform:translate(-1px,1px)}50%{transform:translate(1px,-1px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(0,0)}}
+
+/* Warm color grading on all slide images */
+.cine-slide img{filter:saturate(1.15) contrast(1.06) sepia(.08) brightness(1.02)}
+
+/* Slides container */
+.cine-slides{position:relative;height:100vh;min-height:600px;max-height:900px}
+.cine-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;overflow:hidden}
+.cine-slide.active{opacity:1}
+.cine-slide img{width:100%;height:100%;object-fit:cover;animation:kenburns1 12s ease-in-out infinite alternate}
+
+/* Ken Burns variations */
+@keyframes kenburns1{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.08) translate(-1%,-1%)}}
+@keyframes kenburns2{0%{transform:scale(1.06) translate(1%,0)}100%{transform:scale(1) translate(-1%,1%)}}
+@keyframes kenburns3{0%{transform:scale(1) translate(0,1%)}100%{transform:scale(1.1) translate(0,-1%)}}
+@keyframes kenburns4{0%{transform:scale(1.04) translate(-1%,.5%)}100%{transform:scale(1) translate(1%,-.5%)}}
+@keyframes kenburns5{0%{transform:scale(1.02) translate(.5%,-.5%)}100%{transform:scale(1.09) translate(-.5%,.5%)}}
+
+.cine-slide:nth-child(1) img{object-position:center 40%;animation-name:kenburns1}
+.cine-slide:nth-child(2) img{animation-name:kenburns2;animation-delay:-2s;object-position:center 35%}
+.cine-slide:nth-child(3) img{animation-name:kenburns3;animation-delay:-4s;object-position:center 45%}
+.cine-slide:nth-child(4) img{animation-name:kenburns4;animation-delay:-6s;object-position:center 50%}
+.cine-slide:nth-child(5) img{animation-name:kenburns5;animation-delay:-1s;object-position:center 40%}
+.cine-slide:nth-child(6) img{animation-name:kenburns2;animation-delay:-3s;object-position:center 55%}
+
+/* Cinematic gradient overlays — left side for text, bottom for depth */
+.cine-slide::before{content:'';position:absolute;inset:0;z-index:2;
+  background:linear-gradient(180deg,rgba(15,13,10,.25) 0%,rgba(15,13,10,.05) 30%,rgba(15,13,10,.55) 100%)}
+.cine-slide::after{content:'';position:absolute;inset:0;z-index:2;
+  background:linear-gradient(90deg,rgba(15,13,10,.65) 0%,transparent 55%)}
+
+/* Vignette ring for depth */
+.cine-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse 80% 80% at 50% 50%,transparent 50%,rgba(15,13,10,.4) 100%)}
+
+/* Slide caption — pharma storytelling */
+.cine-caption{position:absolute;bottom:clamp(60px,12vw,120px);left:clamp(32px,6vw,80px);z-index:12;max-width:540px;
+  opacity:0;transform:translateY(24px);transition:all .9s cubic-bezier(.16,1,.3,1) .3s}
+.cine-slide.active .cine-caption{opacity:1;transform:none}
+.cine-label{font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#14b8a6;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px}
+.cine-label::before{content:'';width:24px;height:1.5px;background:linear-gradient(90deg,#14b8a6,transparent)}
+.cine-caption h3{font-size:clamp(1.6rem,3.5vw,2.6rem);color:#fff;margin-bottom:10px;line-height:1.15;letter-spacing:-.03em;
+  text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.cine-caption p{color:rgba(255,255,255,.6);font-size:.95rem;line-height:1.7;max-width:420px}
+
+/* Pharma-style "ask your doctor" CTA */
+.cine-cta{margin-top:20px;display:inline-flex;align-items:center;gap:8px;padding:12px 28px;
+  background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.3);border-radius:100px;
+  color:#14b8a6;font:600 .78rem/1 'Inter',sans-serif;letter-spacing:.06em;cursor:pointer;
+  transition:all .3s;text-decoration:none;backdrop-filter:blur(8px)}
+.cine-cta:hover{background:rgba(20,184,166,.25);border-color:rgba(20,184,166,.5);color:#fff}
+.cine-cta svg{width:14px;height:14px}
+
+/* Time badge */
+.cine-type{position:absolute;top:clamp(48px,8vw,80px);right:clamp(32px,6vw,80px);z-index:12;
+  padding:6px 16px;border-radius:100px;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.1);font:600 .55rem/1 'Inter',sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.5);opacity:0;transition:opacity .6s ease .5s}
+.cine-slide.active .cine-type{opacity:1}
+
+/* Tech data overlay */
+.cine-data{position:absolute;top:clamp(48px,8vw,80px);left:clamp(32px,6vw,80px);z-index:12;display:flex;gap:24px;
+  opacity:0;transition:opacity .6s ease .6s}
+.cine-slide.active .cine-data{opacity:1}
+.cine-datum{display:flex;flex-direction:column}
+.cine-datum .cd-val{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;line-height:1}
+.cine-datum .cd-val span{font-size:.7rem;color:#14b8a6;font-weight:600}
+.cine-datum .cd-lbl{font-size:.5rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.12em;margin-top:3px}
+
+/* Pharma opening tagline */
+.cine-opening{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;text-align:center;
+  pointer-events:none;animation:openingFade 4s ease forwards}
+.co-line{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3.5vw,2.8rem);color:#fff;
+  opacity:0;transform:translateY(16px);line-height:1.3;letter-spacing:-.02em}
+.co-line:nth-child(1){animation:lineIn .8s ease .3s forwards}
+.co-line:nth-child(2){animation:lineIn .8s ease 1.2s forwards}
+.co-line:nth-child(3){animation:lineIn .8s ease 2.2s forwards}
+.co-accent{color:#14b8a6}
+.co-accent em{font-style:italic;text-decoration:underline;text-decoration-color:#14b8a6;text-underline-offset:4px}
+@keyframes lineIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes openingFade{0%,75%{opacity:1}100%{opacity:0;pointer-events:none;visibility:hidden}}
+
+/* Testimonial quote */
+.cine-quote{position:absolute;bottom:clamp(60px,12vw,120px);right:clamp(32px,6vw,80px);z-index:12;max-width:340px;
+  font-family:'Playfair Display',serif;font-size:clamp(.9rem,1.5vw,1.15rem);color:rgba(255,255,255,.75);font-style:italic;
+  line-height:1.6;text-align:right;opacity:0;transform:translateX(16px);transition:all .8s cubic-bezier(.16,1,.3,1) .7s;
+  padding:20px 24px;background:rgba(255,255,255,.04);backdrop-filter:blur(8px);border-radius:16px;border:1px solid rgba(255,255,255,.06)}
+.cine-slide.active .cine-quote{opacity:1;transform:none}
+.cine-quote span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-style:normal;font-size:.65rem;
+  color:#14b8a6;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+/* Dots */
+.cine-dots{position:absolute;right:clamp(32px,6vw,80px);top:50%;transform:translateY(-50%);z-index:15;
+  display:flex;flex-direction:column;gap:10px}
+.cine-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);border:none;cursor:pointer;transition:all .3s;padding:0}
+.cine-dot.active{background:#14b8a6;box-shadow:0 0 12px rgba(20,184,166,.4)}
+
+/* Progress bar */
+.cine-progress{position:absolute;bottom:0;left:0;right:0;height:3px;z-index:26;background:rgba(255,255,255,.06)}
+.cine-progress-bar{height:100%;background:#14b8a6;width:0;transition:width .1s linear}
+
+/* Pharma disclaimer footer */
+.cine-disclaimer{position:absolute;bottom:clamp(52px,5vh,72px);left:50%;transform:translateX(-50%);z-index:15;
+  font:400 .55rem/1.4 'Inter',sans-serif;color:rgba(255,255,255,.25);text-align:center;max-width:600px;letter-spacing:.02em}
+
+/* Responsive */
+@media(max-width:768px){
+  .cine-quote{display:none}
+  .cine-opening .co-line{font-size:1.2rem}
+  .cine-slides{height:70vh;min-height:400px}
+  .cine-cta{padding:10px 20px;font-size:.72rem}
+}
+@media(max-width:480px){
+  .cine-slides{height:60vh;min-height:360px}
+  .cine-data{gap:16px}
+  .cine-datum .cd-val{font-size:1rem}
+}
+
+
+/* Nav dark mode */
+.nav-dark{background:rgba(15,13,10,.9)!important;border-color:rgba(255,255,255,.06)!important;backdrop-filter:blur(20px)!important}
+.nav-dark a,.nav-dark .nav-logo{color:#fff!important}
+.nav-dark .btn{color:#fff!important}
+
+
+/* View toggle thumbnails */
+.pd-view-thumbs{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.pd-view-thumb{width:64px;height:80px;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent;opacity:.55;transition:all .3s var(--ease);background:var(--bg3)}
+.pd-view-thumb:hover{opacity:.8;border-color:var(--teal-border)}
+.pd-view-thumb.active{opacity:1;border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.15)}
+.pd-view-thumb img{width:100%;height:100%;object-fit:contain;padding:4px}
+.pd-view-thumb span{display:block;text-align:center;font-size:10px;font-weight:600;color:var(--text-4);letter-spacing:.5px;text-transform:uppercase;padding-bottom:2px}
+.pd-img-wrap img{transition:opacity .4s ease}
+.pd-img-wrap img.hidden{opacity:0;position:absolute;top:0;left:0}
+.pd-img-wrap img.active{opacity:1;position:relative}
+
+
+/* 3D viewer */
+#viewer3d-canvas{width:100%;height:100%;position:absolute;top:0;left:0;border-radius:24px;overflow:hidden;display:none;z-index:2}
+#viewer3d-canvas canvas{border-radius:24px}
+.pd-img-wrap.mode-3d #viewer3d-canvas{display:block}
+.pd-img-wrap.mode-3d img{opacity:0!important}
+.pd-view-thumb svg{width:24px;height:24px;margin:8px auto 2px;display:block;stroke:currentColor;stroke-width:1.5;fill:none}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nav-brand" x1="0" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs><path d="M40 4L72 22V58L40 76L8 58V22L40 4Z" stroke="url(#nav-brand)" stroke-width="2.5" fill="none" opacity=".35"/><path d="M24 24L40 40L56 24" stroke="url(#nav-brand)" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M24 56L40 40L56 56" stroke="url(#nav-brand)" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="40" cy="40" r="6" fill="url(#nav-brand)"/></svg></div>
+    XO<span>WALKER</span>
+  </a>
+  <a href="index.html#products" class="back-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    All Products
+  </a>
+  <a href="#reserve" class="nav-cta">Reserve Now</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="pd-hero">
+  <div class="container">
+    <div class="pd-hero-content">
+      <div class="pd-hero-badge">Most Popular</div>
+      <h1>XOWALKER Standard</h1>
+      <p class="tagline">Hip + knee for confident, full-stride walking</p>
+      <p class="desc">Our best-selling model adds powered knee assistance for a natural, full-stride walking experience. With 3 gait modes and 185 Nm of total torque, the Standard transforms how you move through the world.</p>
+      <div class="price-row">
+        <span class="price">$5,500</span>
+        <span class="orig">$7,500</span>
+        <span class="price-note">Early access pricing</span>
+      </div>
+      <div class="pd-hero-actions">
+        <a href="#reserve" class="btn btn-accent">Reserve — $499 deposit</a>
+        <a href="#exploded" class="btn btn-soft">Explore Components ↓</a>
+      </div>
+    </div>
+    <div class="pd-hero-visual">
+      <div class="pd-img-wrap">
+        <div id="viewer3d-canvas"></div>
+        <img src="exo-standard.png" alt="XOWALKER Standard — Front" class="active" data-view="front">
+        <img src="exo-standard-side.png" alt="XOWALKER Standard — Side" class="hidden" data-view="side">
+        <img src="exo-standard-back.png" alt="XOWALKER Standard — Back" class="hidden" data-view="back">
+      </div>
+      <div class="pd-view-thumbs">
+        <div class="pd-view-thumb active" data-view="front"><img src="exo-standard.png" alt="Front"><span>Front</span></div>
+        <div class="pd-view-thumb" data-view="side"><img src="exo-standard-side.png" alt="Side"><span>Side</span></div>
+        <div class="pd-view-thumb" data-view="back"><img src="exo-standard-back.png" alt="Back"><span>Back</span></div>
+        <div class="pd-view-thumb" data-view="3d"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>3D</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPLODED VIEW ===== -->
+<section class="explode-section" id="exploded">
+  <div class="container">
+    <div class="badge" style="margin-bottom:16px">Inside the XOWALKER Standard</div>
+    <h2>Every Part, Assembled</h2>
+    <p class="section-desc">Watch 8 precision-engineered components come together to create one seamless system.</p>
+
+    <div class="assembly-stage" id="assemblyStage">
+      <div class="assembly-piece" style="clip-path:polygon(0% 0%, 50% 0%, 50% 25%, 0% 25%);background-image:url(exo-standard.png);--tx:-200px;--ty:-160px;--rot:-15deg;transition-delay:0.0s" data-delay="0.0"></div>
+      <div class="assembly-piece" style="clip-path:polygon(50% 0%, 100% 0%, 100% 25%, 50% 25%);background-image:url(exo-standard.png);--tx:200px;--ty:-160px;--rot:15deg;transition-delay:0.07s" data-delay="0.07"></div>
+      <div class="assembly-piece" style="clip-path:polygon(0% 25%, 50% 25%, 50% 50%, 0% 50%);background-image:url(exo-standard.png);--tx:-260px;--ty:-50px;--rot:10deg;transition-delay:0.14s" data-delay="0.14"></div>
+      <div class="assembly-piece" style="clip-path:polygon(50% 25%, 100% 25%, 100% 50%, 50% 50%);background-image:url(exo-standard.png);--tx:260px;--ty:-50px;--rot:-10deg;transition-delay:0.21s" data-delay="0.21"></div>
+      <div class="assembly-piece" style="clip-path:polygon(0% 50%, 50% 50%, 50% 75%, 0% 75%);background-image:url(exo-standard.png);--tx:-280px;--ty:50px;--rot:-12deg;transition-delay:0.28s" data-delay="0.28"></div>
+      <div class="assembly-piece" style="clip-path:polygon(50% 50%, 100% 50%, 100% 75%, 50% 75%);background-image:url(exo-standard.png);--tx:280px;--ty:50px;--rot:12deg;transition-delay:0.35s" data-delay="0.35"></div>
+      <div class="assembly-piece" style="clip-path:polygon(0% 75%, 50% 75%, 50% 100%, 0% 100%);background-image:url(exo-standard.png);--tx:-180px;--ty:160px;--rot:18deg;transition-delay:0.42s" data-delay="0.42"></div>
+      <div class="assembly-piece" style="clip-path:polygon(50% 75%, 100% 75%, 100% 100%, 50% 100%);background-image:url(exo-standard.png);--tx:180px;--ty:160px;--rot:-18deg;transition-delay:0.49s" data-delay="0.49"></div>
+
+      <div class="assembly-particle" style="top:12%;left:20%;height:20px;--px:-60px;--py:-48px;animation-delay:0.00s"></div>
+      <div class="assembly-particle" style="top:12%;left:25%;height:35px;--px:-120px;--py:-96px;animation-delay:0.06s"></div>
+      <div class="assembly-particle" style="top:12%;left:30%;height:50px;--px:-180px;--py:-144px;animation-delay:0.12s"></div>
+      <div class="assembly-particle" style="top:22%;left:80%;height:20px;--px:60px;--py:-48px;animation-delay:0.07s"></div>
+      <div class="assembly-particle" style="top:22%;left:85%;height:35px;--px:120px;--py:-96px;animation-delay:0.13s"></div>
+      <div class="assembly-particle" style="top:22%;left:90%;height:50px;--px:180px;--py:-144px;animation-delay:0.19s"></div>
+      <div class="assembly-particle" style="top:32%;left:20%;height:20px;--px:-78px;--py:-15px;animation-delay:0.14s"></div>
+      <div class="assembly-particle" style="top:32%;left:25%;height:35px;--px:-156px;--py:-30px;animation-delay:0.20s"></div>
+      <div class="assembly-particle" style="top:32%;left:30%;height:50px;--px:-234px;--py:-45px;animation-delay:0.26s"></div>
+      <div class="assembly-particle" style="top:42%;left:80%;height:20px;--px:78px;--py:-15px;animation-delay:0.21s"></div>
+      <div class="assembly-particle" style="top:42%;left:85%;height:35px;--px:156px;--py:-30px;animation-delay:0.27s"></div>
+      <div class="assembly-particle" style="top:42%;left:90%;height:50px;--px:234px;--py:-45px;animation-delay:0.33s"></div>
+      <div class="assembly-particle" style="top:52%;left:20%;height:20px;--px:-84px;--py:15px;animation-delay:0.28s"></div>
+      <div class="assembly-particle" style="top:52%;left:25%;height:35px;--px:-168px;--py:30px;animation-delay:0.34s"></div>
+      <div class="assembly-particle" style="top:52%;left:30%;height:50px;--px:-252px;--py:45px;animation-delay:0.40s"></div>
+      <div class="assembly-particle" style="top:62%;left:80%;height:20px;--px:84px;--py:15px;animation-delay:0.35s"></div>
+      <div class="assembly-particle" style="top:62%;left:85%;height:35px;--px:168px;--py:30px;animation-delay:0.41s"></div>
+      <div class="assembly-particle" style="top:62%;left:90%;height:50px;--px:252px;--py:45px;animation-delay:0.47s"></div>
+      <div class="assembly-particle" style="top:72%;left:20%;height:20px;--px:-54px;--py:48px;animation-delay:0.42s"></div>
+      <div class="assembly-particle" style="top:72%;left:25%;height:35px;--px:-108px;--py:96px;animation-delay:0.48s"></div>
+      <div class="assembly-particle" style="top:72%;left:30%;height:50px;--px:-162px;--py:144px;animation-delay:0.54s"></div>
+      <div class="assembly-particle" style="top:82%;left:80%;height:20px;--px:54px;--py:48px;animation-delay:0.49s"></div>
+      <div class="assembly-particle" style="top:82%;left:85%;height:35px;--px:108px;--py:96px;animation-delay:0.55s"></div>
+      <div class="assembly-particle" style="top:82%;left:90%;height:50px;--px:162px;--py:144px;animation-delay:0.61s"></div>
+
+      <div class="assembly-flash"></div>
+      <div class="assembly-ring"></div>
+    </div>
+
+    <div class="assembly-counter" id="assemblyCounter"><strong>8 components</strong>&ensp;&rarr;&ensp;1 system</div>
+    <button class="assembly-replay" id="assemblyReplay" aria-label="Replay assembly">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      Replay
+    </button>
+  </div>
+</section>
+
+<!-- ===== WHO SHOULD USE ===== -->
+<section class="who-section">
+  <div class="container">
+    <div class="badge" style="margin-bottom:16px">Perfect Match</div>
+    <h2>Who Is This For?</h2>
+    <p>The XOWALKER Standard is specifically designed for these use cases and user profiles.</p>
+    <div class="who-grid">
+      
+        <div class="who-card r r-up" style="transition-delay:0.00s">
+          <div class="who-num">01</div>
+          <h4>Moderate Mobility Impairment</h4>
+          <p>For individuals who need both hip and knee support — conditions like osteoarthritis, post-stroke hemiparesis, or general lower-limb weakness.</p>
+        </div>
+        <div class="who-card r r-up" style="transition-delay:0.05s">
+          <div class="who-num">02</div>
+          <h4>Rehabilitation Patients</h4>
+          <p>Ideal for ongoing rehab after spinal cord injuries (incomplete), TBI recovery, or neurological conditions requiring consistent gait training.</p>
+        </div>
+        <div class="who-card r r-up" style="transition-delay:0.10s">
+          <div class="who-num">03</div>
+          <h4>Clinical & Therapy Centers</h4>
+          <p>The go-to model for physical therapy clinics and rehab hospitals seeking an affordable, multi-joint exoskeleton for patient programs.</p>
+        </div>
+        <div class="who-card r r-up" style="transition-delay:0.15s">
+          <div class="who-num">04</div>
+          <h4>Active Users Seeking Independence</h4>
+          <p>For those who want to walk longer distances, tackle inclines, and navigate real-world environments with confidence.</p>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FULL SPECS ===== -->
+<section class="specs-section" id="specs">
+  <div class="container">
+    <div class="badge" style="margin-bottom:16px">Technical Specifications</div>
+    <h2>Built to Perform</h2>
+    <p>Every detail of the XOWALKER Standard, from actuators to algorithms.</p>
+    <div class="specs-grid">
+      
+        <div class="spec-group r r-up">
+          <h4>Actuation</h4>
+          <table><tr><td class="spec-label">Hip Motors</td><td class="spec-val">2× T-Motor AK80-64 quasi-direct drive</td></tr><tr><td class="spec-label">Knee Motors</td><td class="spec-val">2× T-Motor AK60-6 compact drive</td></tr><tr><td class="spec-label">Total Torque</td><td class="spec-val">185 Nm (100 Nm hip + 85 Nm knee)</td></tr><tr><td class="spec-label">Gear Ratio</td><td class="spec-val">9:1 (hip), 6:1 (knee)</td></tr><tr><td class="spec-label">Gait Modes</td><td class="spec-val">3 (flat, incline, stair-assist)</td></tr><tr><td class="spec-label">Control Frequency</td><td class="spec-val">1 kHz FOC loop per joint</td></tr></table>
+        </div>
+        <div class="spec-group r r-up">
+          <h4>Power & Battery</h4>
+          <table><tr><td class="spec-label">Cell Type</td><td class="spec-val">Samsung 21700 Li-ion (dual pack)</td></tr><tr><td class="spec-label">Capacity</td><td class="spec-val">700 Wh (37V, 19Ah)</td></tr><tr><td class="spec-label">Runtime</td><td class="spec-val">12 hours continuous</td></tr><tr><td class="spec-label">Charging</td><td class="spec-val">3 hrs (fast charge to 80% in 1.5 hr)</td></tr><tr><td class="spec-label">Hot-Swap</td><td class="spec-val">Yes — tool-free, mid-walk swap</td></tr></table>
+        </div>
+        <div class="spec-group r r-up">
+          <h4>Intelligence</h4>
+          <table><tr><td class="spec-label">Processor</td><td class="spec-val">NVIDIA Jetson Nano + Cortex-M7</td></tr><tr><td class="spec-label">Gait Detection</td><td class="spec-val">Multi-modal (IMU + EMG + force)</td></tr><tr><td class="spec-label">Fall Prevention</td><td class="spec-val">99.8% detection, 35ms response</td></tr><tr><td class="spec-label">Terrain Adapt</td><td class="spec-val">Auto-adjusts for slopes up to 15°</td></tr><tr><td class="spec-label">Connectivity</td><td class="spec-val">BLE 5.3 + Wi-Fi 6 + LTE (optional)</td></tr></table>
+        </div>
+        <div class="spec-group r r-up">
+          <h4>Physical</h4>
+          <table><tr><td class="spec-label">Weight</td><td class="spec-val">8 kg (17.6 lbs)</td></tr><tr><td class="spec-label">Frame</td><td class="spec-val">Carbon fiber + Ti-6Al-4V alloy</td></tr><tr><td class="spec-label">IP Rating</td><td class="spec-val">IP54 (splash & dust resistant)</td></tr><tr><td class="spec-label">Size Range</td><td class="spec-val">4'10" to 6'6" (adjustable)</td></tr><tr><td class="spec-label">Don/Doff Time</td><td class="spec-val">Under 90 seconds</td></tr></table>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHARMA VIDEO REEL ===== -->
+<section class="cine-reel" id="video-reel">
+  <div class="cine-opening" id="cineOpening">
+    <div class="co-line">More power.</div>
+    <div class="co-line co-delay-1">More freedom.</div>
+    <div class="co-line co-delay-2 co-accent">Meet <em>XOWALKER Standard</em>.</div>
+  </div>
+
+  <div class="cine-letterbox cine-letterbox-top"></div>
+  <div class="cine-letterbox cine-letterbox-bottom"></div>
+  <div class="cine-grain"></div>
+
+  <div class="cine-slides" id="cineSlides">
+
+    <div class="cine-slide active">
+      <img src="couple-sunset.jpg" alt="Couple walking together at golden hour, XOWALKER visible" style="object-position:center 45%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">5<span> min</span></div><div class="cd-lbl">Setup Time</div></div>
+        <div class="cine-datum"><div class="cd-val">AI<span> Fit</span></div><div class="cd-lbl">Auto-Adjust</div></div>
+      </div>
+      <div class="cine-type">6:47 AM</div>
+      <div class="cine-caption">
+        <div class="cine-label">The Morning Routine</div>
+        <h3>Step into your day.</h3>
+        <p>Marcus, 62, clips on his XOWALKER while his coffee brews. Five minutes. No help needed. Just him and his morning.</p>
+      </div>
+      <div class="cine-quote">&ldquo;I used to dread getting out of bed. Now I race the sunrise.&rdquo;<span>&mdash; Marcus T., Austin TX</span></div>
+    </div>
+
+    <div class="cine-slide">
+      <img src="woman-walking.jpg" alt="Woman walking confidently at farmers market with XOWALKER, teal LEDs glowing softly" style="object-position:center 35%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">8<span> hr</span></div><div class="cd-lbl">Battery Life</div></div>
+        <div class="cine-datum"><div class="cd-val">6<span> kg</span></div><div class="cd-lbl">Featherlight</div></div>
+      </div>
+      <div class="cine-type">10:15 AM</div>
+      <div class="cine-caption">
+        <div class="cine-label">Everyday Confidence</div>
+        <h3>Walk like no one&rsquo;s watching.</h3>
+        <p>Linda navigates the farmers market &mdash; reaching, bending, carrying. XOWALKER&rsquo;s AI adjusts torque in real time. No one even notices she&rsquo;s wearing it.</p>
+      </div>
+      <div class="cine-quote">&ldquo;My daughter stopped asking if I need help. That&rsquo;s freedom.&rdquo;<span>&mdash; Linda M., Portland OR</span></div>
+    </div>
+
+    <div class="cine-slide">
+      <img src="park-stride.jpg" alt="Grandfather walking across park to grandchild, smiling, wearing exoskeleton" style="object-position:center 45%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">3</div><div class="cd-lbl">Gait Modes</div></div>
+        <div class="cine-datum"><div class="cd-val">99.7<span>%</span></div><div class="cd-lbl">Fall Predict</div></div>
+      </div>
+      <div class="cine-type">3:30 PM</div>
+      <div class="cine-caption">
+        <div class="cine-label">The Moments That Matter</div>
+        <h3>He doesn&rsquo;t watch from the car anymore.</h3>
+        <p>James walks across the field to his grandson&rsquo;s soccer game. Uneven grass. A slight hill. XOWALKER reads the terrain &mdash; step by step, like a silent partner.</p>
+      </div>
+      <div class="cine-quote">&ldquo;My grandson said &lsquo;Grandpa, you&rsquo;re walking!&rsquo; I almost cried.&rdquo;<span>&mdash; James W., Denver CO</span></div>
+    </div>
+
+    <div class="cine-slide">
+      <img src="couple-boardwalk.jpg" alt="Couple walking together on boardwalk at sunset, man wearing XOWALKER" style="object-position:center 50%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">GPS</div><div class="cd-lbl">Pace Sync</div></div>
+        <div class="cine-datum"><div class="cd-val">150<span> Nm</span></div><div class="cd-lbl">Smooth Torque</div></div>
+      </div>
+      <div class="cine-type">5:20 PM</div>
+      <div class="cine-caption">
+        <div class="cine-label">Together Again</div>
+        <h3>Walking side by side. Not behind.</h3>
+        <p>Diane and her husband take their evening walk &mdash; the one they&rsquo;d given up two years ago. Adaptive pacing matches his stride. She keeps up. He holds her hand.</p>
+      </div>
+      <div class="cine-quote">&ldquo;He slowed down for me for years. Now we walk together.&rdquo;<span>&mdash; Diane R., San Diego CA</span></div>
+    </div>
+
+    <div class="cine-slide">
+      <img src="hero-park-walk-clean.jpg" alt="Close-up of XOWALKER exoskeleton knees during park walk at golden hour" style="object-position:center 50%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">$3K</div><div class="cd-lbl">Starting At</div></div>
+        <div class="cine-datum"><div class="cd-val">Carbon</div><div class="cd-lbl">Fiber Frame</div></div>
+      </div>
+      <div class="cine-type">Golden Hour</div>
+      <div class="cine-caption">
+        <div class="cine-label">Life Doesn&rsquo;t Wait</div>
+        <h3>He danced at his daughter&rsquo;s wedding.</h3>
+        <p>Everyone said he&rsquo;d be in his chair. Instead, he stood. He walked. He danced. Three minutes his family will remember forever.</p>
+      </div>
+      <div class="cine-quote">&ldquo;The whole room went quiet. Then they cheered.&rdquo;<span>&mdash; Robert P., Miami FL</span></div>
+    </div>
+
+    <div class="cine-slide">
+      <img src="product-shot-clean.jpg" alt="XOWALKER exoskeleton feet with teal LED glow on studio floor" style="object-position:center 50%">
+      <div class="cine-vignette"></div>
+      <div class="cine-data">
+        <div class="cine-datum"><div class="cd-val">FDA</div><div class="cd-lbl">510(k) Path</div></div>
+        <div class="cine-datum"><div class="cd-val">68M</div><div class="cd-lbl">Lives to Change</div></div>
+      </div>
+      <div class="cine-type">Your Story</div>
+      <div class="cine-caption">
+        <div class="cine-label">Join the Movement</div>
+        <h3>Your next step starts here.</h3>
+        <p>68 million Americans struggle to walk. XOWALKER is here to change that &mdash; starting at $3,000. Reserve yours today.</p>
+        <a href="#reserve" class="cine-cta">Reserve Yours <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="cine-quote">&ldquo;Ask your doctor about XOWALKER.&rdquo;<span>&mdash; xowalker.com</span></div>
+    </div>
+
+  </div>
+
+  <div class="cine-dots" id="cineDots">
+    <button class="cine-dot active" data-slide="0"></button>
+    <button class="cine-dot" data-slide="1"></button>
+    <button class="cine-dot" data-slide="2"></button>
+    <button class="cine-dot" data-slide="3"></button>
+    <button class="cine-dot" data-slide="4"></button>
+    <button class="cine-dot" data-slide="5"></button>
+  </div>
+
+  <div class="cine-progress"><div class="cine-progress-bar" id="cineProgress"></div></div>
+  <div class="cine-disclaimer">Individual results may vary. XOWALKER is a mobility assist device. Consult your healthcare provider to determine if XOWALKER is right for you.</div>
+</section>
+
+<!-- ===== RESERVE ===== -->
+<section class="reserve-section" id="reserve">
+  <div class="container">
+    <div class="badge" style="margin-bottom:16px">Reserve Your XOWALKER Standard</div>
+    <h2>Take the First Step</h2>
+    <p class="sub">Secure your place in line with a fully refundable deposit, or join the waitlist to stay updated.</p>
+
+    <div class="reserve-cards">
+      <!-- Email Waitlist -->
+      <div class="reserve-card">
+        <h3>Join the Waitlist</h3>
+        <p class="rc-desc">Get early access updates, pricing, and priority notification when your unit is ready.</p>
+        <div style="margin-bottom:24px"><span style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:800;color:var(--teal)">Free</span></div>
+        <div class="rc-note">No payment required</div>
+        <form class="email-form" id="waitlistForm" onsubmit="event.preventDefault();this.innerHTML='<p class=form-success>You\'re on the list! We\'ll be in touch soon.</p>'">
+          <input type="text" name="name" placeholder="Full Name" required>
+          <input type="email" name="email" placeholder="Email Address" required>
+          <input type="tel" name="phone" placeholder="Phone (optional)">
+          <button type="submit" class="btn btn-primary">Join Waitlist</button>
+        </form>
+      </div>
+
+      <!-- Stripe Deposit -->
+      <div class="reserve-card" style="border-color:var(--accent);border-width:2px">
+        <h3>Reserve with Deposit</h3>
+        <p class="rc-desc">Lock in early-access pricing and secure priority delivery with a refundable deposit.</p>
+        <div class="rc-price">$499</div>
+        <div class="rc-note">Fully refundable · Applied to final price</div>
+        <form class="email-form" id="depositForm" onsubmit="event.preventDefault();var n=this.querySelector('[name=d_name]').value;var e=this.querySelector('[name=d_email]').value;this.innerHTML='<p class=form-success>Redirecting to secure checkout...</p>';setTimeout(function(){window.open('https://buy.stripe.com/test_placeholder?prefilled_email='+encodeURIComponent(e)+'&client_reference_id='+encodeURIComponent(n+' | XOWALKER Standard'),'_blank')},1200)">
+          <input type="text" name="d_name" placeholder="Full Name" required>
+          <input type="email" name="d_email" placeholder="Email Address" required>
+          <input type="tel" name="d_phone" placeholder="Phone (optional)">
+          <button type="submit" class="btn btn-accent">Pay $499 Deposit →</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="trust-badges">
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Fully refundable</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> No commitment</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Stripe secured</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg> HIPAA compliant</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCT NAV ===== -->
+<div class="product-nav">
+  <div class="container">
+    <a href="basic.html" class="pn-link pn-prev"><span class="pn-arrow">←</span><span><span class="pn-label">Previous</span><span class="pn-name">XOWALKER Basic</span></span></a><a href="full.html" class="pn-link pn-next"><span><span class="pn-label">Next</span><span class="pn-name">XOWALKER Full</span></span><span class="pn-arrow">→</span></a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="logo-f">XO<span>WALKER</span></div>
+    <p>&copy; 2026 XOWALKER Robotics. All rights reserved.</p>
+    <a href="index.html">Back to Home</a>
+  </div>
+<p style="font-size:.65rem;color:rgba(255,255,255,.25);max-width:700px;margin:8px auto 0;line-height:1.6;text-align:center">XOWALKER products are investigational devices and have not been cleared or approved by the FDA. All specifications, pricing, and imagery are preliminary and subject to change. Reservations are fully refundable. This is not medical advice. <a href="terms.html" style="color:rgba(255,255,255,.4)">Terms</a> | <a href="privacy.html" style="color:rgba(255,255,255,.4)">Privacy</a></p>
+</footer>
+
+<script>
+// Scroll reveal
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('v');obs.unobserve(el.target)}})},{threshold:.08,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+
+// Nav scroll
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40)});
+
+// ===== ASSEMBLY ANIMATION =====
+(function(){
+  const stage=document.getElementById('assemblyStage');
+  if(!stage)return;
+  const pieces=stage.querySelectorAll('.assembly-piece');
+  const counter=document.getElementById('assemblyCounter');
+  const replay=document.getElementById('assemblyReplay');
+  let hasPlayed=false;
+
+  function resetPieces(){
+    stage.classList.remove('assembling','assembled');
+    if(counter)counter.classList.remove('show');
+    if(replay)replay.classList.remove('show');
+    // Force reflow
+    void stage.offsetHeight;
+  }
+
+  function runAssembly(){
+    stage.classList.add('assembling');
+    // Calculate when last piece finishes
+    let maxDelay=0;
+    pieces.forEach(p=>{maxDelay=Math.max(maxDelay,parseFloat(p.dataset.delay||0))});
+    const totalTime=(maxDelay+1.1)*1000;
+    setTimeout(()=>{
+      stage.classList.add('assembled');
+      if(counter)counter.classList.add('show');
+      setTimeout(()=>{if(replay)replay.classList.add('show')},600);
+    },totalTime);
+  }
+
+  // Scroll trigger
+  const io=new IntersectionObserver(([e])=>{
+    if(e.isIntersecting&&!hasPlayed){
+      hasPlayed=true;
+      runAssembly();
+    }
+  },{threshold:0.3});
+  io.observe(stage);
+
+  // Replay
+  if(replay){
+    replay.addEventListener('click',()=>{
+      resetPieces();
+      requestAnimationFrame(()=>requestAnimationFrame(()=>runAssembly()));
+    });
+  }
+})();
+
+// ===== CINEMATIC VIDEO REEL =====
+(function(){
+  const slides=document.querySelectorAll('.cine-slide');
+  const dots=document.querySelectorAll('.cine-dot');
+  const bar=document.getElementById('cineProgress');
+  if(!slides.length)return;
+  let current=0;
+  const DURATION=6000;
+  let start=null;
+  let paused=false;
+
+  function goTo(i){
+    slides.forEach(s=>s.classList.remove('active'));
+    dots.forEach(d=>d.classList.remove('active'));
+    slides[i].classList.add('active');
+    if(dots[i])dots[i].classList.add('active');
+    current=i;
+    start=performance.now();
+  }
+
+  function tick(now){
+    if(!start)start=now;
+    if(!paused){
+      const elapsed=now-start;
+      const pct=Math.min(elapsed/DURATION,1);
+      if(bar)bar.style.width=(((current+pct)/slides.length)*100)+'%';
+      if(elapsed>=DURATION){
+        const next=(current+1)%slides.length;
+        goTo(next);
+        if(next===0&&bar)bar.style.width='0%';
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Dot click
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{goTo(i);start=performance.now()}));
+
+  // Pause on hover
+  const reel=document.querySelector('.cine-reel');
+  if(reel){
+    reel.addEventListener('mouseenter',()=>{paused=true});
+    reel.addEventListener('mouseleave',()=>{paused=false;start=performance.now()-(DURATION*.1)});
+  }
+
+  // Start on scroll into view
+  const io=new IntersectionObserver(([e])=>{
+    if(e.isIntersecting){requestAnimationFrame(tick);io.disconnect()}
+  },{threshold:.2});
+  io.observe(reel||document.querySelector('.cine-slides'));
+
+  // Remove opening tagline after animation
+  setTimeout(()=>{const o=document.getElementById('cineOpening');if(o)o.remove()},4500);
+})();
+
+
+// ===== Nav dark mode over reel =====
+(function(){
+  const nav=document.getElementById('nav');
+  const cineReel=document.querySelector('.cine-reel');
+  if(!nav||!cineReel)return;
+  window.addEventListener('scroll',()=>{
+    const r=cineReel.getBoundingClientRect();
+    nav.classList.toggle('nav-dark',r.top<68&&r.bottom>68);
+  });
+})();
+
+
+
+/* ===== 3D VIEWER ===== */
+let viewer3d = null;
+function init3DViewer() {
+  if (viewer3d) return;
+  const container = document.getElementById('viewer3d-canvas');
+  if (!container) return;
+  const W = container.clientWidth || 400;
+  const H = container.clientHeight || 500;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf1ece4);
+
+  const camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100);
+  camera.position.set(0, 0.3, 2.8);
+  camera.lookAt(0, -0.1, 0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setSize(W, H);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  container.appendChild(renderer.domElement);
+
+  /* Lights */
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+  scene.add(ambientLight);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
+  keyLight.position.set(3, 5, 4);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.near = 0.5;
+  keyLight.shadow.camera.far = 20;
+  keyLight.shadow.camera.left = -3;
+  keyLight.shadow.camera.right = 3;
+  keyLight.shadow.camera.top = 3;
+  keyLight.shadow.camera.bottom = -3;
+  scene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight(0xc8e6e3, 0.4);
+  fillLight.position.set(-3, 2, -2);
+  scene.add(fillLight);
+  const rimLight = new THREE.DirectionalLight(0x0d9488, 0.6);
+  rimLight.position.set(0, 1, -4);
+  scene.add(rimLight);
+
+  /* Materials */
+  const frameMat = new THREE.MeshStandardMaterial({ color: 0x1a1715, metalness: 0.85, roughness: 0.25 });
+  const jointMat = new THREE.MeshStandardMaterial({ color: 0x2a2520, metalness: 0.9, roughness: 0.2 });
+  const padMat = new THREE.MeshStandardMaterial({ color: 0x333030, metalness: 0.1, roughness: 0.8 });
+  const tealMat = new THREE.MeshStandardMaterial({ color: 0x0d9488, emissive: 0x0d9488, emissiveIntensity: 0.8, metalness: 0.3, roughness: 0.4 });
+  const tealGlow = new THREE.MeshStandardMaterial({ color: 0x14b8a6, emissive: 0x14b8a6, emissiveIntensity: 1.2, metalness: 0.2, roughness: 0.3 });
+
+  const exoGroup = new THREE.Group();
+
+  /* Helper functions */
+  function addCyl(parent, r, h, mat, pos, rot) {
+    const g = new THREE.CylinderGeometry(r, r, h, 16);
+    const m = new THREE.Mesh(g, mat);
+    m.position.set(...pos);
+    if (rot) m.rotation.set(...rot);
+    m.castShadow = true;
+    parent.add(m);
+    return m;
+  }
+  function addSphere(parent, r, mat, pos) {
+    const g = new THREE.SphereGeometry(r, 16, 16);
+    const m = new THREE.Mesh(g, mat);
+    m.position.set(...pos);
+    m.castShadow = true;
+    parent.add(m);
+    return m;
+  }
+  function addBox(parent, w, h, d, mat, pos, rot) {
+    const g = new THREE.BoxGeometry(w, h, d);
+    const m = new THREE.Mesh(g, mat);
+    m.position.set(...pos);
+    if (rot) m.rotation.set(...rot);
+    m.castShadow = true;
+    parent.add(m);
+    return m;
+  }
+  function addTealRing(parent, r, tube, pos) {
+    const g = new THREE.TorusGeometry(r, tube, 8, 32);
+    const m = new THREE.Mesh(g, tealGlow);
+    m.position.set(...pos);
+    m.rotation.x = Math.PI / 2;
+    parent.add(m);
+    return m;
+  }
+
+  /* ---- HIP BELT ---- */
+  // Belt band (curved box)
+  const beltGroup = new THREE.Group();
+  addBox(beltGroup, 0.7, 0.12, 0.3, padMat, [0, 0.75, 0]);
+  // Belt curve (front plate)
+  addBox(beltGroup, 0.45, 0.1, 0.05, frameMat, [0, 0.75, 0.17]);
+  // Teal LED strip on belt
+  addBox(beltGroup, 0.25, 0.02, 0.01, tealGlow, [0, 0.78, 0.2]);
+  // Display screen
+  addBox(beltGroup, 0.08, 0.05, 0.015, tealMat, [0, 0.73, 0.2]);
+  exoGroup.add(beltGroup);
+
+  /* ---- HIP JOINTS + UPPER LEGS ---- */
+  const legSpread = 0.28;
+  for (let side = -1; side <= 1; side += 2) {
+    const x = side * legSpread;
+    // Hip joint motor housing
+    addCyl(exoGroup, 0.06, 0.08, jointMat, [x, 0.7, 0], [0, 0, Math.PI/2]);
+    addTealRing(exoGroup, 0.065, 0.008, [x + side*0.045, 0.7, 0]);
+    // Upper leg strut
+    addCyl(exoGroup, 0.03, 0.55, frameMat, [x + side*0.02, 0.4, 0.02]);
+    // Teal accent line on upper leg
+    addCyl(exoGroup, 0.005, 0.4, tealGlow, [x + side*0.05, 0.4, 0.04]);
+    // Upper leg pad
+    addBox(exoGroup, 0.06, 0.15, 0.04, padMat, [x - side*0.01, 0.45, -0.02]);
+
+    
+    /* ---- KNEE JOINT ---- */
+    addSphere(exoGroup, 0.055, jointMat, [x + side*0.02, 0.12, 0.02]);
+    addTealRing(exoGroup, 0.06, 0.008, [x + side*0.02, 0.12, 0.02]);
+    // Knee motor housing
+    addCyl(exoGroup, 0.05, 0.06, jointMat, [x + side*0.02, 0.12, 0.02], [0, 0, Math.PI/2]);
+
+    /* ---- LOWER LEG ---- */
+    addCyl(exoGroup, 0.025, 0.5, frameMat, [x + side*0.015, -0.18, 0.015]);
+    addCyl(exoGroup, 0.004, 0.35, tealGlow, [x + side*0.045, -0.18, 0.035]);
+    // Lower leg pad
+    addBox(exoGroup, 0.05, 0.12, 0.035, padMat, [x - side*0.01, -0.15, -0.01]);
+    
+
+    
+  }
+
+  exoGroup.position.y = -0.15;
+  scene.add(exoGroup);
+
+  /* Ground plane */
+  const groundGeo = new THREE.PlaneGeometry(6, 6);
+  const groundMat = new THREE.ShadowMaterial({ opacity: 0.15 });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = '-0.67';
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  /* Orbit controls (manual) */
+  let isDragging = false;
+  let prevMouse = { x: 0, y: 0 };
+  let rotY = 0, rotX = 0.1;
+  let autoRotate = true;
+
+  const canvas = renderer.domElement;
+  canvas.style.cursor = 'grab';
+  canvas.addEventListener('pointerdown', e => {
+    isDragging = true;
+    autoRotate = false;
+    prevMouse = { x: e.clientX, y: e.clientY };
+    canvas.style.cursor = 'grabbing';
+  });
+  window.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - prevMouse.x;
+    const dy = e.clientY - prevMouse.y;
+    rotY += dx * 0.008;
+    rotX += dy * 0.005;
+    rotX = Math.max(-0.8, Math.min(0.8, rotX));
+    prevMouse = { x: e.clientX, y: e.clientY };
+  });
+  window.addEventListener('pointerup', () => {
+    isDragging = false;
+    canvas.style.cursor = 'grab';
+    setTimeout(() => { autoRotate = true; }, 3000);
+  });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    camera.position.z = Math.max(1.5, Math.min(5, camera.position.z + e.deltaY * 0.003));
+  }, { passive: false });
+
+  /* Touch support */
+  let lastTouchDist = 0;
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      isDragging = true;
+      autoRotate = false;
+      prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    } else if (e.touches.length === 2) {
+      lastTouchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (e.touches.length === 1 && isDragging) {
+      const dx = e.touches[0].clientX - prevMouse.x;
+      const dy = e.touches[0].clientY - prevMouse.y;
+      rotY += dx * 0.008;
+      rotX += dy * 0.005;
+      rotX = Math.max(-0.8, Math.min(0.8, rotX));
+      prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    } else if (e.touches.length === 2) {
+      const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      camera.position.z = Math.max(1.5, Math.min(5, camera.position.z - (dist - lastTouchDist) * 0.008));
+      lastTouchDist = dist;
+    }
+  }, { passive: false });
+  canvas.addEventListener('touchend', () => {
+    isDragging = false;
+    setTimeout(() => { autoRotate = true; }, 3000);
+  });
+
+  /* Animate */
+  let tealPulse = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    if (autoRotate) rotY += 0.005;
+    exoGroup.rotation.y = rotY;
+    exoGroup.rotation.x = rotX;
+
+    // Pulse teal LEDs
+    tealPulse += 0.03;
+    const pulse = 0.7 + Math.sin(tealPulse) * 0.3;
+    tealGlow.emissiveIntensity = pulse;
+    tealMat.emissiveIntensity = pulse * 0.6;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  /* Resize */
+  const ro = new ResizeObserver(() => {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  });
+  ro.observe(container);
+
+  viewer3d = { renderer, scene, camera };
+}
+
+function destroy3DViewer() {
+  if (!viewer3d) return;
+  const container = document.getElementById('viewer3d-canvas');
+  if (container) container.innerHTML = '';
+  viewer3d.renderer.dispose();
+  viewer3d = null;
+}
+
+
+/* View toggle (updated with 3D support) */
+document.querySelectorAll('.pd-view-thumb').forEach(thumb => {
+  thumb.addEventListener('click', () => {
+    const view = thumb.dataset.view;
+    const wrap = document.querySelector('.pd-img-wrap');
+    
+    if (view === '3d') {
+      wrap.classList.add('mode-3d');
+      init3DViewer();
+    } else {
+      wrap.classList.remove('mode-3d');
+      destroy3DViewer();
+      wrap.querySelectorAll('img').forEach(img => {
+        img.classList.remove('active');
+        img.classList.add('hidden');
+      });
+      const target = wrap.querySelector(`img[data-view="${view}"]`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('active');
+      }
+    }
+    document.querySelectorAll('.pd-view-thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+  });
+});
+
+
+</script>
+</body>
+</html>

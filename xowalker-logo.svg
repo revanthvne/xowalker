@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" fill="none">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <!-- Icon -->
+  <g transform="translate(10,10) scale(1)">
+    <path d="M40 4L72 22V58L40 76L8 58V22L40 4Z" stroke="url(#brand)" stroke-width="2.5" fill="none" opacity=".35"/>
+    <path d="M24 24L40 40L56 24" stroke="url(#brand)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M24 56L40 40L56 56" stroke="url(#brand)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <circle cx="40" cy="40" r="6" fill="url(#brand)"/>
+    <circle cx="40" cy="14" r="3" fill="#5eead4" opacity=".6"/>
+    <circle cx="40" cy="66" r="3" fill="#5eead4" opacity=".6"/>
+    <circle cx="14" cy="40" r="3" fill="#14b8a6" opacity=".4"/>
+    <circle cx="66" cy="40" r="3" fill="#14b8a6" opacity=".4"/>
+  </g>
+  <!-- Text -->
+  <text x="100" y="62" font-family="'Space Grotesk','Inter',system-ui,sans-serif" font-size="52" font-weight="700" letter-spacing="-2">
+    <tspan fill="#5eead4">XO</tspan><tspan fill="#ffffff">WALKER</tspan>
+  </text>
+  <!-- Tagline -->
+  <text x="102" y="82" font-family="'Inter',system-ui,sans-serif" font-size="10" fill="#94a3b8" letter-spacing="4" font-weight="400">THE FUTURE OF HUMAN MOBILITY</text>
+</svg>
